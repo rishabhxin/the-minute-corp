@@ -4,2107 +4,622 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#F8FAF9" />
+    <meta name="description" content="The Minute Corporation: a connected healthcare ecosystem built around people, businesses and communities." />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="The Minute Corporation: Making Every Minute Matter" />
+    <meta property="og:description" content="Discover our consumer services, business partnerships and Foundation." />
+
+    <title>The Minute Corporation: Making Every Minute Matter</title>
+
+    <!-- Typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-    <meta
-      name="description"
-      content="The Minute Corporation: a connected healthcare ecosystem built around people, businesses and communities."
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
     />
-    <meta property="og:type" content="website" />
-    <meta
-      property="og:title"
-      content="The Minute Corporation: Making Every Minute Matter"
-    />
-    <meta
-      property="og:description"
-      content="Discover our consumer services, business partnerships and Foundation."
-    />
-    <title>The Minute Corporation: Making Every Minute Matter</title>
+
+    <!-- Styles & Scripts -->
     <link rel="stylesheet" href="style.css" />
     <script src="script.js" defer></script>
   </head>
-  <body>
+
+  <body class="home-view">
     <a href="#main" class="skip-link">Skip to content</a>
+
     <div class="site-canvas">
       <div class="site-frame">
+        <!-- Site Header -->
         <header class="site-header" id="site-header">
-      <div class="header-inner shell">
-        <a class="logo" href="#/" aria-label="The Minute Corporation home"
-          ><img
-            class="logo-image"
-            src="assets/logo/tmc-logo.png"
-            alt="The Minute Corporation"
-            loading="eager"
-            decoding="async"
-        /></a>
-        <button
-          class="menu-toggle"
-          type="button"
-          aria-label="Open navigation"
-          aria-controls="primary-nav"
-          aria-expanded="false"
-        >
-          <span></span><span></span>
-        </button>
-        <nav id="primary-nav" class="primary-nav" aria-label="Main navigation">
-          <ul>
-            <li><a class="nav-link" href="#/">Home</a></li>
-            <li><a class="nav-link" href="#/who-we-are">Who We Are</a></li>
-            <li class="nav-group">
-              <div class="nav-parent">
-                <a class="nav-link" href="#/for-consumers">For Consumers</a
-                ><button
-                  class="dropdown-toggle"
-                  type="button"
-                  aria-label="Show consumer services"
-                  aria-controls="consumer-menu"
-                  aria-expanded="false"
-                >
-                  <span class="chevron" aria-hidden="true"></span>
-                </button>
-              </div>
-              <ul class="dropdown" id="consumer-menu" hidden>
+          <div class="header-inner shell">
+            <a class="logo" href="index.html" aria-label="The Minute Corporation home">
+              <img
+                class="logo-image"
+                src="assets/logo/tmc-logo.png"
+                alt="The Minute Corporation"
+                loading="eager"
+                decoding="async"
+              />
+            </a>
+
+            <button
+              class="menu-toggle"
+              type="button"
+              aria-label="Open navigation"
+              aria-controls="primary-nav"
+              aria-expanded="false"
+            >
+              <span></span>
+              <span></span>
+            </button>
+
+            <nav id="primary-nav" class="primary-nav" aria-label="Main navigation">
+              <ul>
                 <li>
-                  <a href="#/for-consumers/the-minute"
-                    ><span
-                      >The Minute<small
-                        >Medicines and everyday wellness</small
-                      ></span
-                    ><span aria-hidden="true" class="arrow">↗</span></a
-                  >
+                  <a class="nav-link active" aria-current="page" href="index.html">Home</a>
                 </li>
                 <li>
-                  <a href="#/for-consumers/the-minute-at-home"
-                    ><span
-                      >The Minute at Home<small
-                        >Care closer to everyday life</small
-                      ></span
-                    ><span aria-hidden="true" class="arrow">↗</span></a
-                  >
+                  <a class="nav-link" href="who-we-are.html">Who We Are</a>
+                </li>
+
+                <li class="nav-group">
+                  <div class="nav-parent">
+                    <a class="nav-link" href="for-consumers.html">For Consumers</a>
+                    <button
+                      class="dropdown-toggle"
+                      type="button"
+                      aria-label="Show consumer services"
+                      aria-controls="consumer-menu"
+                      aria-expanded="false"
+                    >
+                      <span class="chevron" aria-hidden="true"></span>
+                    </button>
+                  </div>
+                  <ul class="dropdown" id="consumer-menu" hidden>
+                    <li>
+                      <a href="the-minute.html">
+                        <span>The Minute<small>Medicines and everyday wellness</small></span>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="the-minute-at-home.html">
+                        <span>The Minute at Home<small>Care closer to everyday life</small></span>
+                      </a>
+                    </li>
+                  </ul>
+                </li>
+
+                <li class="nav-group">
+                  <div class="nav-parent">
+                    <a class="nav-link" href="for-businesses.html">For Businesses</a>
+                    <button
+                      class="dropdown-toggle"
+                      type="button"
+                      aria-label="Show business services"
+                      aria-controls="business-menu"
+                      aria-expanded="false"
+                    >
+                      <span class="chevron" aria-hidden="true"></span>
+                    </button>
+                  </div>
+                  <ul class="dropdown" id="business-menu" hidden>
+                    <li>
+                      <a href="the-minute-for-retail.html">
+                        <span>The Minute For Retail<small>Retail and pharmacy partnerships</small></span>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="the-minute-for-brands.html">
+                        <span>The Minute For Brands<small>Commercial collaborations</small></span>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="the-minute-ads.html">
+                        <span>The Minute Ads<small>Advertising enquiries</small></span>
+                      </a>
+                    </li>
+                  </ul>
+                </li>
+
+                <li>
+                  <a class="nav-link" href="foundation.html">Foundation</a>
+                </li>
+                <li>
+                  <a class="nav-link nav-contact" href="contact-us.html">
+                    Contact Us
+                  </a>
                 </li>
               </ul>
-            </li>
-            <li class="nav-group">
-              <div class="nav-parent">
-                <a class="nav-link" href="#/for-businesses">For Businesses</a
-                ><button
-                  class="dropdown-toggle"
-                  type="button"
-                  aria-label="Show business services"
-                  aria-controls="business-menu"
-                  aria-expanded="false"
-                >
-                  <span class="chevron" aria-hidden="true"></span>
-                </button>
-              </div>
-              <ul class="dropdown" id="business-menu" hidden>
-                <li>
-                  <a href="#/for-businesses/retail"
-                    ><span
-                      >The Minute For Retail<small
-                        >Retail and pharmacy partnerships</small
-                      ></span
-                    ><span aria-hidden="true" class="arrow">↗</span></a
-                  >
-                </li>
-                <li>
-                  <a href="#/for-businesses/brands"
-                    ><span
-                      >The Minute For Brands<small
-                        >Commercial collaborations</small
-                      ></span
-                    ><span aria-hidden="true" class="arrow">↗</span></a
-                  >
-                </li>
-                <li>
-                  <a href="#/for-businesses/ads"
-                    ><span
-                      >The Minute Ads<small>Advertising enquiries</small></span
-                    ><span aria-hidden="true" class="arrow">↗</span></a
-                  >
-                </li>
-              </ul>
-            </li>
-            <li><a class="nav-link" href="#/foundation">Foundation</a></li>
-            <li>
-              <a class="nav-link nav-contact" href="#/contact-us"
-                >Contact Us<span aria-hidden="true" class="arrow">↗</span></a
-              >
-            </li>
-          </ul>
-        </nav>
-      </div>
-    </header>
-    <noscript
-      ><p class="noscript">
-        JavaScript is required for page navigation. You can still explore the
-        homepage and visit
-        <a href="https://the-minute.com/">The Minute's official store</a>.
-      </p></noscript
-    >
-    <main id="main" tabindex="-1">
-      <section class="view home-view" data-view="/" data-title="Home">
-        <section class="hero shell">
-          <div class="hero-top">
-            <div class="hero-copy">
-              <h1 tabindex="-1">
-                <span class="mask"><span>Making every</span></span>
-                <span class="mask"
-                  ><span class="green-word">minute matter.</span></span
-                >
-              </h1>
-            </div>
-            <div class="hero-bottom">
-              <p>
-                A connected healthcare ecosystem built around people, businesses
-                and communities.
-              </p>
-              <a class="button" href="#/?section=ecosystem"
-                >Explore our ecosystem<span class="arrow" aria-hidden="true"
-                  >↗</span
-                ></a
-              >
-            </div>
+            </nav>
           </div>
-          <div class="hero-visual">
-            <div class="hero-image-wrap">
-              <img
-                class="hero-image"
-                src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=1600&q=85"
-                alt="Two women sharing an everyday moment outside a neighbourhood shop"
-                width="1400"
-                height="900"
-                decoding="async"
-                loading="eager"
-              />
-              <div class="hero-image-overlay">
-                <span>Care, closer to everyday life.</span>
-                <a class="image-cta" href="#/for-consumers"
-                  >For Consumers<span class="arrow" aria-hidden="true"
-                    >↗</span
-                  ></a
-                >
+        </header>
+
+        <!-- Main Content -->
+        <main id="main" tabindex="-1">
+          <section class="hero shell">
+            <div class="hero-top">
+              <div class="hero-copy">
+                <h1 tabindex="-1">
+                  <span class="mask"><span>Making every</span></span> <span class="mask"><span class="green-word">minute matter.</span></span>
+                </h1>
+              </div>
+              <div class="hero-bottom">
+                <p>A connected healthcare ecosystem built around people, businesses and communities.</p>
+                <a class="button" href="#ecosystem">
+                  Explore our ecosystem
+                </a>
               </div>
             </div>
-            <div class="hero-caption">
-              <a href="#/who-we-are"
-                >Meet The Minute Corporation
-                <span class="arrow" aria-hidden="true">↗</span></a
-              >
-            </div>
-          </div>
-          <div class="ref-card-grid reveal" aria-label="The Minute Corporation key pillars">
-            <!-- Card 1: Tall pastel-blue — Company Principle -->
-            <a class="ref-card ref-card--tall-left" href="#/who-we-are">
-              <div class="ref-card-top">
-                <h2 class="ref-card-title">Accessibility</h2>
-                <p class="ref-card-text">Making everyday healthcare easier to reach.</p>
-              </div>
-              <div class="ref-card-graphic" aria-hidden="true">
-                <svg viewBox="0 0 180 96" fill="none">
-                  <path d="M12 84 C 36 78, 42 42, 68 48 C 90 53, 98 66, 118 44 C 134 26, 148 22, 162 14" stroke="#85A7B5" stroke-width="3.5" stroke-linecap="round"/>
-                  <path d="M104 54 C 122 38, 144 24, 162 14" stroke="#173849" stroke-width="3.5" stroke-linecap="round"/>
-                  <circle cx="162" cy="14" r="6" fill="#173849"/>
-                </svg>
-              </div>
-            </a>
-
-            <!-- Card 2: Wider soft blue — Consumer Services -->
-            <a class="ref-card ref-card--wide-blue" href="#/for-consumers">
-              <div class="ref-card-pill">The Minute · At Home</div>
-              <div class="ref-card-mid">
-                <span class="ref-card-arrow" aria-hidden="true">↑</span>
-                <h2 class="ref-card-title">For Consumers</h2>
-              </div>
-              <div class="ref-card-foot">
-                <p class="ref-card-text">Medicines, wellness essentials and care closer to home.</p>
-                <span class="ref-card-bar" aria-hidden="true"></span>
-              </div>
-            </a>
-
-            <!-- Card 3: Compact white card — Company Principle -->
-            <a class="ref-card ref-card--compact-white" href="#/who-we-are">
-              <h2 class="ref-card-title">Empathy</h2>
-              <p class="ref-card-text">Putting people and their everyday needs first.</p>
-            </a>
-
-            <!-- Card 4: Medium pastel-blue — Business Partnerships -->
-            <a class="ref-card ref-card--med-blue" href="#/for-businesses">
-              <div class="ref-card-top">
-                <h2 class="ref-card-title">For Businesses</h2>
-                <p class="ref-card-text">Retail, brand collaborations and responsible advertising.</p>
-              </div>
-              <div class="ref-card-badges" aria-hidden="true">
-                <span>Retail</span>
-                <span>Brands</span>
-                <span>Ads</span>
-              </div>
-            </a>
-
-            <!-- Card 5: Tall pastel-blue — Foundation + Photo Preview -->
-            <a class="ref-card ref-card--tall-right" href="#/foundation">
-              <div class="ref-card-top">
-                <h2 class="ref-card-title">Foundation</h2>
-                <p class="ref-card-text">Connecting eligible healthcare essentials with communities.</p>
-              </div>
-              <div class="ref-card-thumb">
+            <div class="hero-visual">
+              <div class="hero-image-wrap">
                 <img
-                  src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=640&q=80"
-                  alt="Volunteers preparing community healthcare packages"
-                  width="320"
-                  height="220"
-                  loading="lazy"
+                  class="hero-image"
+                  src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&amp;fit=crop&amp;w=1600&amp;q=85"
+                  alt="Two women sharing an everyday moment outside a neighbourhood shop"
+                  width="1400"
+                  height="900"
                   decoding="async"
+                  loading="eager"
                 />
-              </div>
-            </a>
-          </div>
-        </section>
-        <section class="manifesto" id="purpose">
-          <div class="shell manifesto-inner">
-            <div class="manifesto-grid reveal">
-              <p class="eyebrow">Our purpose</p>
-              <h2>Life moves fast.<br />Care should move <em>with it.</em></h2>
-              <div class="manifesto-copy">
-                <p>
-                  Getting the care you need should be simpler. We are building
-                  connections between people, healthcare essentials, businesses
-                  and the communities they serve.
-                </p>
-                <a class="text-link light-link" href="#/who-we-are"
-                  >Who we are<span class="arrow" aria-hidden="true">↗</span></a
-                >
-              </div>
-            </div>
-            <div class="manifesto-image reveal">
-              <img
-                class=""
-                src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=1400&q=85"
-                alt="An everyday moment of care between a woman and her mother"
-                width="1400"
-                height="900"
-                decoding="async"
-                loading="lazy"
-              />
-            </div>
-          </div>
-        </section>
-        <section class="shell section ecosystem" id="ecosystem">
-          <div class="section-intro reveal">
-            <h2>One ecosystem.<br />Many ways to care.</h2>
-            <p>Discover the right connection for you.</p>
-          </div>
-          <div class="ecosystem-widget reveal">
-            <div
-              role="tablist"
-              aria-label="Explore our ecosystem"
-              class="eco-tabs"
-            >
-              <button
-                role="tab"
-                aria-selected="true"
-                aria-controls="eco-consumers"
-                id="tab-consumers"
-                tabindex="0"
-                type="button"
-              >
-                <span>For Consumers</span
-                ><span class="tab-arrow" aria-hidden="true">↗</span></button
-              ><button
-                role="tab"
-                aria-selected="false"
-                aria-controls="eco-businesses"
-                id="tab-businesses"
-                tabindex="-1"
-                type="button"
-              >
-                <span>For Businesses</span
-                ><span class="tab-arrow" aria-hidden="true">↗</span></button
-              ><button
-                role="tab"
-                aria-selected="false"
-                aria-controls="eco-foundation"
-                id="tab-foundation"
-                tabindex="-1"
-                type="button"
-              >
-                <span>Foundation</span
-                ><span class="tab-arrow" aria-hidden="true">↗</span>
-              </button>
-            </div>
-            <div
-              role="tabpanel"
-              id="eco-consumers"
-              aria-labelledby="tab-consumers"
-              class="eco-panel"
-              tabindex="0"
-            >
-              <div class="eco-panel-text">
-                <h3>Healthcare for the moments that matter.</h3>
-                <p>
-                  Explore convenient access to everyday essentials and the
-                  services bringing care closer to home.
-                </p>
-                <div class="eco-service-links">
-                  <a class="text-link" href="#/for-consumers/the-minute"
-                    >The Minute<span aria-hidden="true" class="arrow"
-                      >↗</span
-                    ></a
-                  ><a
-                    class="text-link"
-                    href="#/for-consumers/the-minute-at-home"
-                    >The Minute at Home<span aria-hidden="true" class="arrow"
-                      >↗</span
-                    ></a
-                  >
+                <div class="hero-image-overlay">
+                  <span>Care, closer to everyday life.</span>
+                  <a class="image-cta" href="for-consumers.html">
+                    For Consumers
+                  </a>
                 </div>
-                <a class="text-link" href="#/for-consumers"
-                  >Explore consumer services<span
-                    aria-hidden="true"
-                    class="arrow"
-                    >↗</span
-                  ></a
-                >
               </div>
-              <figure class="photo">
-                <img
-                  class=""
-                  src="https://images.unsplash.com/photo-1585435557343-3b092031a831?auto=format&fit=crop&w=1000&q=85"
-                  alt="A woman looking through a healthcare delivery bag"
-                  width="1000"
-                  height="1000"
-                  decoding="async"
-                  loading="lazy"
-                />
-              </figure>
+              <div class="hero-caption">
+                <a href="who-we-are.html">
+                  Meet The Minute Corporation
+                </a>
+              </div>
             </div>
-            <div
-              role="tabpanel"
-              id="eco-businesses"
-              aria-labelledby="tab-businesses"
-              class="eco-panel"
-              hidden
-              tabindex="0"
-            >
-              <div class="eco-panel-text">
-                <h3>Better connections. Better opportunities.</h3>
-                <p>
-                  Discover how retailers, brands and advertisers can start a
-                  conversation with The Minute.
-                </p>
-                <div class="eco-service-links">
-                  <a class="text-link" href="#/for-businesses/retail"
-                    >The Minute For Retail<span aria-hidden="true" class="arrow"
-                      >↗</span
-                    ></a
-                  ><a class="text-link" href="#/for-businesses/brands"
-                    >The Minute For Brands<span aria-hidden="true" class="arrow"
-                      >↗</span
-                    ></a
-                  ><a class="text-link" href="#/for-businesses/ads"
-                    >The Minute Ads<span aria-hidden="true" class="arrow"
-                      >↗</span
-                    ></a
-                  >
+            <div class="ref-card-grid reveal" aria-label="The Minute Corporation key pillars">
+              <!-- Card 1: Tall pastel-blue — Company Principle -->
+              <a class="ref-card ref-card--tall-left" href="who-we-are.html">
+                <div class="ref-card-top">
+                  <h2 class="ref-card-title">Accessibility</h2>
+                  <p class="ref-card-text">Making everyday healthcare easier to reach.</p>
                 </div>
-                <a class="text-link" href="#/for-businesses"
-                  >Explore business services<span
-                    aria-hidden="true"
-                    class="arrow"
-                    >↗</span
-                  ></a
-                >
-              </div>
-              <figure class="photo">
-                <img
-                  class=""
-                  src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1000&q=85"
-                  alt="A small business team discussing products"
-                  width="1000"
-                  height="1000"
-                  decoding="async"
-                  loading="lazy"
-                />
-              </figure>
-            </div>
-            <div
-              role="tabpanel"
-              id="eco-foundation"
-              aria-labelledby="tab-foundation"
-              class="eco-panel"
-              hidden
-              tabindex="0"
-            >
-              <div class="eco-panel-text">
-                <h3>Small acts of care. Meaningful change.</h3>
-                <p>
-                  Connect people seeking healthcare essentials with eligible
-                  contributions.
-                </p>
-                <div class="eco-service-links">
-                  <a class="text-link" href="#/foundation"
-                    >Apply for support<span aria-hidden="true" class="arrow"
-                      >↗</span
-                    ></a
-                  ><a class="text-link" href="#/foundation"
-                    >Donate eligible essentials<span
-                      aria-hidden="true"
-                      class="arrow"
-                      >↗</span
-                    ></a
-                  >
+                <div class="ref-card-graphic" aria-hidden="true">
+                  <svg viewBox="0 0 180 96" fill="none">
+                    <path d="M12 84 C 36 78, 42 42, 68 48 C 90 53, 98 66, 118 44 C 134 26, 148 22, 162 14" stroke="#85A7B5" stroke-width="3.5" stroke-linecap="round" />
+                    <path d="M104 54 C 122 38, 144 24, 162 14" stroke="#173849" stroke-width="3.5" stroke-linecap="round" />
+                    <circle cx="162" cy="14" r="6" fill="#173849" />
+                  </svg>
                 </div>
-                <a class="text-link" href="#/foundation"
-                  >Explore the Foundation<span aria-hidden="true" class="arrow"
-                    >↗</span
-                  ></a
-                >
-              </div>
-              <figure class="photo">
-                <img
-                  class=""
-                  src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=1000&q=85"
-                  alt="Volunteers organising sealed healthcare packages"
-                  width="1000"
-                  height="1000"
-                  decoding="async"
-                  loading="lazy"
-                />
-              </figure>
-            </div>
-          </div>
-        </section>
-
-        <section class="shell section approach">
-          <div class="approach-head reveal">
-            <p class="eyebrow">Our approach</p>
-            <h2>Built around what matters.</h2>
-            <p>Better connections begin with the everyday needs of people.</p>
-          </div>
-          <div class="approach-list reveal">
-            <article>
-              <h3>Accessibility</h3>
-              <p>Making everyday healthcare easier to reach.</p>
-            </article>
-            <article>
-              <h3>Dependability</h3>
-              <p>Focusing on a reliable experience, from enquiry to support.</p>
-            </article>
-            <article>
-              <h3>Privacy</h3>
-              <p>Respecting the personal nature of healthcare.</p>
-            </article>
-            <article>
-              <h3>Empathy</h3>
-              <p>Putting people and their needs first.</p>
-            </article>
-          </div>
-        </section>
-        <section class="consumer-band">
-          <div class="shell section">
-            <div class="section-intro reveal">
-              <h2>Care that fits<br />your life.</h2>
-              <p>
-                Two ways to explore The Minute's consumer services, designed
-                around everyday needs.
-              </p>
-            </div>
-            <div class="consumer-editorial">
-              <article class="consumer-story reveal">
-                <a
-                  class="story-photo"
-                  href="#/for-consumers/the-minute"
-                  tabindex="-1"
-                  aria-hidden="true"
-                  ><img
-                    class=""
-                    src="https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format&fit=crop&w=1200&q=85"
-                    alt="A father checking everyday essentials with his daughter nearby"
-                    width="1400"
-                    height="900"
-                    decoding="async"
+              </a>
+              <!-- Card 2: Wider soft blue — Consumer Services -->
+              <a class="ref-card ref-card--wide-blue" href="for-consumers.html">
+                <div class="ref-card-pill">
+                  The Minute · At Home
+                </div>
+                <div class="ref-card-mid">
+                  <span class="ref-card-arrow" aria-hidden="true">↑</span>
+                  <h2 class="ref-card-title">For Consumers</h2>
+                </div>
+                <div class="ref-card-foot">
+                  <p class="ref-card-text">Medicines, wellness essentials and care closer to home.</p>
+                  <span class="ref-card-bar" aria-hidden="true"></span>
+                </div>
+              </a>
+              <!-- Card 3: Compact white card — Company Principle -->
+              <a class="ref-card ref-card--compact-white" href="who-we-are.html">
+                <h2 class="ref-card-title">Empathy</h2>
+                <p class="ref-card-text">Putting people and their everyday needs first.</p>
+              </a>
+              <!-- Card 4: Medium pastel-blue — Business Partnerships -->
+              <a class="ref-card ref-card--med-blue" href="for-businesses.html">
+                <div class="ref-card-top">
+                  <h2 class="ref-card-title">For Businesses</h2>
+                  <p class="ref-card-text">Retail, brand collaborations and responsible advertising.</p>
+                </div>
+                <div class="ref-card-badges" aria-hidden="true">
+                  <span>Retail</span>
+                  <span>Brands</span>
+                  <span>Ads</span>
+                </div>
+              </a>
+              <!-- Card 5: Tall pastel-blue — Foundation + Photo Preview -->
+              <a class="ref-card ref-card--tall-right" href="foundation.html">
+                <div class="ref-card-top">
+                  <h2 class="ref-card-title">Foundation</h2>
+                  <p class="ref-card-text">Connecting eligible healthcare essentials with communities.</p>
+                </div>
+                <div class="ref-card-thumb">
+                  <img
+                    src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&amp;fit=crop&amp;w=640&amp;q=80"
+                    alt="Volunteers preparing community healthcare packages"
+                    width="320"
+                    height="220"
                     loading="lazy"
-                /></a>
-                <div class="story-copy">
-                  <p class="eyebrow">The Minute</p>
-                  <h3>One less thing to worry about.</h3>
-                  <p>
-                    Explore medicines, wellness products and everyday essentials
-                    through The Minute's official storefront.
-                  </p>
-                  <a class="text-link" href="#/for-consumers/the-minute"
-                    >Discover The Minute<span class="arrow" aria-hidden="true"
-                      >↗</span
-                    ></a
-                  >
-                </div>
-              </article>
-              <article class="consumer-story reveal">
-                <a
-                  class="story-photo"
-                  href="#/for-consumers/the-minute-at-home"
-                  tabindex="-1"
-                  aria-hidden="true"
-                  ><img
-                    class=""
-                    src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1200&q=85"
-                    alt="An older man sharing a quiet moment at home with his daughter"
-                    width="1400"
-                    height="900"
                     decoding="async"
-                    loading="lazy"
-                /></a>
-                <div class="story-copy">
-                  <p class="eyebrow">The Minute at Home</p>
-                  <h3>Care, closer to home.</h3>
-                  <p>
-                    Explore at-home services and enquire about availability that
-                    fits the needs of you and your family.
-                  </p>
-                  <a class="text-link" href="#/for-consumers/the-minute-at-home"
-                    >Meet The Minute at Home<span
-                      class="arrow"
-                      aria-hidden="true"
-                      >↗</span
-                    ></a
-                  >
-                </div>
-              </article>
-            </div>
-          </div>
-        </section>
-        <section class="business-band">
-          <div class="shell section">
-            <div class="section-intro reveal">
-              <h2>Better care.<br />Built together.</h2>
-              <p>
-                Explore opportunities for retailers, brands and advertisers in a
-                connected healthcare ecosystem.
-              </p>
-            </div>
-            <div class="business-explorer reveal">
-              <div class="business-preview" aria-hidden="true">
-                <img
-                  class="business-preview-img"
-                  src="https://images.unsplash.com/photo-1576602976047-174e57a47881?auto=format&fit=crop&w=1200&q=85"
-                  alt=""
-                  width="1400"
-                  height="900"
-                  decoding="async"
-                  loading="lazy"
-                />
-                <img
-                  class="business-preview-img"
-                  src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=1200&q=85"
-                  alt=""
-                  width="1400"
-                  height="900"
-                  decoding="async"
-                  loading="lazy"
-                  hidden=""
-                />
-                <img
-                  class="business-preview-img"
-                  src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1200&q=85"
-                  alt=""
-                  width="1400"
-                  height="900"
-                  decoding="async"
-                  loading="lazy"
-                  hidden=""
-                />
-              </div>
-              <div class="business-list">
-                <a
-                  class="business-service"
-                  href="#/for-businesses/retail"
-                  data-preview="0"
-                  ><div>
-                    <h3>The Minute For Retail</h3>
-                    <p>Retail and pharmacy partnerships.</p>
-                  </div>
-                  <span class="round-arrow" aria-hidden="true">↗</span></a
-                >
-                <a
-                  class="business-service"
-                  href="#/for-businesses/brands"
-                  data-preview="1"
-                  ><div>
-                    <h3>The Minute For Brands</h3>
-                    <p>Thoughtful commercial collaborations.</p>
-                  </div>
-                  <span class="round-arrow" aria-hidden="true">↗</span></a
-                >
-                <a
-                  class="business-service"
-                  href="#/for-businesses/ads"
-                  data-preview="2"
-                  ><div>
-                    <h3>The Minute Ads</h3>
-                    <p>Responsible advertising enquiries.</p>
-                  </div>
-                  <span class="round-arrow" aria-hidden="true">↗</span></a
-                >
-                <a class="text-link light-link" href="#/for-businesses"
-                  >Explore business services<span
-                    class="arrow"
-                    aria-hidden="true"
-                    >↗</span
-                  ></a
-                >
-              </div>
-            </div>
-          </div>
-        </section>
-        <section class="shell section foundation-spotlight">
-          <div class="foundation-visual reveal">
-            <figure class="photo">
-              <img
-                class=""
-                src="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=1300&q=85"
-                alt="Community volunteers organising sealed healthcare essentials"
-                width="1400"
-                height="900"
-                decoding="async"
-                loading="lazy"
-              />
-            </figure>
-          </div>
-          <div class="foundation-copy reveal">
-            <p class="eyebrow">The Minute Foundation</p>
-            <h2>Care should be within everyone's reach.</h2>
-            <p>
-              We believe essential healthcare should be more accessible. The
-              Foundation brings together people seeking support and those who
-              can contribute eligible healthcare essentials.
-            </p>
-            <a class="button outline-button" href="#/foundation"
-              >Explore the Foundation<span class="arrow" aria-hidden="true"
-                >↗</span
-              ></a
-            >
-          </div>
-        </section>
-        <section class="closing">
-          <div class="shell closing-inner reveal">
-            <div>
-              <h2>Let's make every<br />minute count.</h2>
-              <p>
-                Find the right service, explore a partnership or start a
-                conversation.
-              </p>
-            </div>
-            <a class="button dark-button" href="#/contact-us"
-              >Get in touch<span class="arrow" aria-hidden="true">↗</span></a
-            >
-          </div>
-        </section>
-      </section>
-      <section
-        class="view view-who"
-        data-view="/who-we-are"
-        data-title="Who We Are"
-        hidden
-      >
-        <section class="page-head shell">
-          <nav aria-label="Breadcrumb" class="breadcrumb">
-            <a href="#/">Home</a><span aria-hidden="true">/</span
-            ><span aria-current="page" data-crumb>Who We Are</span>
-          </nav>
-          <div class="page-hero-grid">
-            <div class="page-intro reveal">
-              <p class="eyebrow">The Minute Corporation</p>
-              <h1 tabindex="-1" aria-label="Healthcare, built around people.">
-                Healthcare,<br />
-                <em>built around people.</em>
-              </h1>
-              <p class="lead">
-                We are creating a more connected healthcare ecosystem — one that
-                puts people, partnerships and the communities we serve at the
-                centre.
-              </p>
-              <a class="button" href="#/?section=ecosystem"
-                >Explore our ecosystem<span aria-hidden="true" class="arrow"
-                  >↗</span
-                ></a
-              >
-            </div>
-            <figure class="page-hero-photo reveal">
-              <img
-                class=""
-                src="https://images.unsplash.com/photo-1529253355930-ddbe423a2ac7?auto=format&fit=crop&w=1200&q=85"
-                alt="A neighbourhood street in Mumbai"
-                width="1000"
-                height="1000"
-                decoding="async"
-                loading="eager"
-              />
-            </figure>
-          </div>
-        </section>
-        <section class="shell section purpose-grid reveal">
-          <p class="eyebrow">Why we exist</p>
-          <div>
-            <h2>
-              Care is a part of everyday life.<br />Access to it should be, too.
-            </h2>
-            <p>
-              Our purpose is to reduce the friction between needing care and
-              getting it. We bring together consumer services, business
-              collaborations and a community-focused Foundation around a simple
-              belief: every minute matters.
-            </p>
-          </div>
-        </section>
-        <section class="feature-band">
-          <div class="shell section">
-            <div class="section-intro reveal">
-              <h2>Our purpose in practice.</h2>
-            </div>
-            <div class="info-rows">
-              <article class="info-row reveal">
-                <h3>Our mission</h3>
-                <p>
-                  Make healthcare easier to access, navigate and live with,
-                  through thoughtful experiences.
-                </p>
-              </article>
-              <article class="info-row reveal">
-                <h3>Our vision</h3>
-                <p>
-                  A connected ecosystem where people and businesses can work
-                  together to make care more accessible.
-                </p>
-              </article>
-              <article class="info-row reveal">
-                <h3>Our way of working</h3>
-                <p>
-                  Listen closely, communicate clearly, respect privacy and build
-                  partnerships grounded in real needs.
-                </p>
-              </article>
-            </div>
-          </div>
-        </section>
-        <section class="shell section">
-          <div class="section-intro reveal">
-            <h2>Different services. One shared purpose.</h2>
-          </div>
-          <div class="editorial-grid three">
-            <article>
-              <figure class="photo">
-                <img
-                  class=""
-                  src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=1000&q=85"
-                  alt="A consumer opening a delivery parcel"
-                  width="1000"
-                  height="1000"
-                  decoding="async"
-                  loading="lazy"
-                />
-              </figure>
-              <h3>For Consumers</h3>
-              <p>Everyday healthcare services and essential products.</p>
-              <a class="text-link" href="#/for-consumers"
-                >Explore<span aria-hidden="true" class="arrow">↗</span></a
-              >
-            </article>
-            <article>
-              <figure class="photo">
-                <img
-                  class=""
-                  src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1000&q=85"
-                  alt="A team working together"
-                  width="1000"
-                  height="1000"
-                  decoding="async"
-                  loading="lazy"
-                />
-              </figure>
-              <h3>For Businesses</h3>
-              <p>Connect with The Minute through meaningful collaborations.</p>
-              <a class="text-link" href="#/for-businesses"
-                >Explore<span aria-hidden="true" class="arrow">↗</span></a
-              >
-            </article>
-            <article>
-              <figure class="photo">
-                <img
-                  class=""
-                  src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?auto=format&fit=crop&w=1000&q=85"
-                  alt="Volunteers sorting sealed items"
-                  width="1000"
-                  height="1000"
-                  decoding="async"
-                  loading="lazy"
-                />
-              </figure>
-              <h3>Foundation</h3>
-              <p>Help make essential care more accessible.</p>
-              <a class="text-link" href="#/foundation"
-                >Explore<span aria-hidden="true" class="arrow">↗</span></a
-              >
-            </article>
-          </div>
-        </section>
-        <section class="closing">
-          <div class="shell closing-inner reveal">
-            <div>
-              <h2>Care starts<br />with a conversation.</h2>
-              <p>We would love to understand what matters to you.</p>
-            </div>
-            <a class="button light-button" href="#/contact-us"
-              >Contact us<span aria-hidden="true" class="arrow">↗</span></a
-            >
-          </div>
-        </section>
-      </section>
-      <section
-        class="view view-consumer-index"
-        data-view="/for-consumers"
-        data-title="For Consumers"
-        hidden
-      >
-        <section class="page-head shell">
-          <nav aria-label="Breadcrumb" class="breadcrumb">
-            <a href="#/">Home</a><span aria-hidden="true">/</span
-            ><span aria-current="page" data-crumb>For Consumers</span>
-          </nav>
-          <div class="page-hero-grid">
-            <div class="page-intro reveal">
-              <p class="eyebrow">For Consumers</p>
-              <h1 tabindex="-1" aria-label="Care that fits your life.">
-                Care that fits<br />
-                <em>your life.</em>
-              </h1>
-              <p class="lead">
-                From everyday medicines and wellness essentials to enquiries
-                about care closer to home, find the service that suits your
-                needs.
-              </p>
-              <a class="button" href="#/for-consumers?section=consumer-services"
-                >Explore services<span aria-hidden="true" class="arrow"
-                  >↗</span
-                ></a
-              >
-            </div>
-            <figure class="page-hero-photo reveal">
-              <img
-                class=""
-                src="https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=1200&q=85"
-                alt="A woman in a warm kitchen opening a healthcare parcel"
-                width="1000"
-                height="1000"
-                decoding="async"
-                loading="eager"
-              />
-            </figure>
-          </div>
-        </section>
-        <section class="shell section" id="consumer-services">
-          <div class="section-intro reveal">
-            <h2>Find your way to care.</h2>
-          </div>
-          <div class="editorial-grid two">
-            <article class="reveal">
-              <figure class="photo">
-                <img
-                  class=""
-                  src="https://images.unsplash.com/photo-1585435557343-3b092031a831?auto=format&fit=crop&w=1000&q=85"
-                  alt="Woman looking through a delivery bag"
-                  width="1000"
-                  height="1000"
-                  decoding="async"
-                  loading="lazy"
-                />
-              </figure>
-              <h3>The Minute</h3>
-              <p>
-                Explore the existing online pharmacy and healthcare essentials
-                storefront.
-              </p>
-              <a class="text-link" href="#/for-consumers/the-minute"
-                >Discover The Minute<span aria-hidden="true" class="arrow"
-                  >↗</span
-                ></a
-              >
-            </article>
-            <article class="reveal">
-              <figure class="photo">
-                <img
-                  class=""
-                  src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=1000&q=85"
-                  alt="Father and daughter sharing a quiet moment at home"
-                  width="1000"
-                  height="1000"
-                  decoding="async"
-                  loading="lazy"
-                />
-              </figure>
-              <h3>The Minute at Home</h3>
-              <p>
-                Enquire about at-home healthcare services, availability and next
-                steps.
-              </p>
-              <a class="text-link" href="#/for-consumers/the-minute-at-home"
-                >Discover The Minute at Home<span
-                  aria-hidden="true"
-                  class="arrow"
-                  >↗</span
-                ></a
-              >
-            </article>
-          </div>
-        </section>
-        <section class="shell section faq-section">
-          <div class="faq-head reveal"><h2>A few common questions.</h2></div>
-          <div class="faq-items">
-            <details class="faq reveal">
-              <summary>
-                Where can I order medicines?<span
-                  class="plus"
-                  aria-hidden="true"
-                ></span>
-              </summary>
-              <p>
-                Visit
-                <a href="https://the-minute.com/"
-                  >the official The Minute store</a
-                >
-                to browse medicines and healthcare essentials.
-              </p>
-            </details>
-            <details class="faq reveal">
-              <summary>
-                How do I find out about at-home services?<span
-                  class="plus"
-                  aria-hidden="true"
-                ></span>
-              </summary>
-              <p>
-                Use the
-                <a href="#/contact-us?interest=at-home"
-                  >at-home enquiry option</a
-                >
-                to ask about the current service scope and availability.
-              </p>
-            </details>
-          </div>
-        </section>
-        <section class="closing">
-          <div class="shell closing-inner reveal">
-            <div>
-              <h2>Not sure where<br />to begin?</h2>
-              <p>
-                Tell us what you need and we can help you explore the right
-                service.
-              </p>
-            </div>
-            <a class="button light-button" href="#/contact-us"
-              >Get in touch<span aria-hidden="true" class="arrow">↗</span></a
-            >
-          </div>
-        </section>
-      </section>
-      <section
-        class="view view-minute"
-        data-view="/for-consumers/the-minute"
-        data-title="The Minute"
-        hidden
-      >
-        <section class="page-head shell">
-          <nav aria-label="Breadcrumb" class="breadcrumb">
-            <a href="#/">Home</a><span aria-hidden="true">/</span
-            ><a href="#/for-consumers">For Consumers</a
-            ><span aria-hidden="true">/</span
-            ><span aria-current="page" data-crumb>The Minute</span>
-          </nav>
-          <div class="page-hero-grid">
-            <div class="page-intro reveal">
-              <p class="eyebrow">The Minute</p>
-              <h1 tabindex="-1" aria-label="Care, when you need it.">
-                Care, when<br />
-                <em>you need it.</em>
-              </h1>
-              <p class="lead">
-                Find medicines, wellness essentials and everyday healthcare
-                products on The Minute's official consumer storefront.
-              </p>
-              <a class="button" href="https://the-minute.com/"
-                >Visit The Minute<span aria-hidden="true" class="arrow"
-                  >↗</span
-                ></a
-              >
-            </div>
-            <figure class="page-hero-photo reveal">
-              <img
-                class=""
-                src="https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format&fit=crop&w=1200&q=85"
-                alt="A woman sharing a parcel of everyday essentials with her mother at home"
-                width="1000"
-                height="1000"
-                decoding="async"
-                loading="eager"
-              />
-            </figure>
-          </div>
-        </section>
-        <section class="shell section purpose-grid reveal">
-          <p class="eyebrow">Everyday healthcare</p>
-          <div>
-            <h2>One less thing<br />to worry about.</h2>
-            <p>
-              Browse health essentials and use the appropriate
-              prescription-ordering channel. Availability, verification and
-              delivery depend on your location and order.
-            </p>
-            <a
-              class="text-link"
-              href="https://the-minute.com/pages/the-minute-subscriptions"
-              >Explore scheduled refills<span aria-hidden="true" class="arrow"
-                >↗</span
-              ></a
-            >
-          </div>
-        </section>
-        <section class="shell section steps-section">
-          <div class="section-intro reveal"><h2>How it works.</h2></div>
-          <div class="step-list">
-            <article class="step reveal">
-              <span class="step-rule" aria-hidden="true"></span>
-              <h3>Find what you need</h3>
-              <p>
-                Browse the official store or use its approved
-                prescription-ordering channel.
-              </p>
-            </article>
-            <article class="step reveal">
-              <span class="step-rule" aria-hidden="true"></span>
-              <h3>Confirm your order</h3>
-              <p>
-                Follow the store's ordering steps and provide a valid
-                prescription when required.
-              </p>
-            </article>
-            <article class="step reveal">
-              <span class="step-rule" aria-hidden="true"></span>
-              <h3>Get your essentials</h3>
-              <p>
-                Delivery options depend on serviceability, availability and
-                prescription checks.
-              </p>
-            </article>
-          </div>
-        </section>
-        <section class="shell section faq-section">
-          <div class="faq-head reveal"><h2>A few common questions.</h2></div>
-          <div class="faq-items">
-            <details class="faq reveal">
-              <summary>
-                Does The Minute guarantee one-minute delivery?<span
-                  class="plus"
-                  aria-hidden="true"
-                ></span>
-              </summary>
-              <p>
-                No. Delivery times vary with location, availability,
-                verification and operating conditions.
-              </p>
-            </details>
-            <details class="faq reveal">
-              <summary>
-                Can I upload a prescription here?<span
-                  class="plus"
-                  aria-hidden="true"
-                ></span>
-              </summary>
-              <p>
-                This is the corporation's information website. Use the official
-                consumer storefront for its approved prescription-ordering
-                process.
-              </p>
-            </details>
-          </div>
-        </section>
-        <section class="closing">
-          <div class="shell closing-inner reveal">
-            <div>
-              <h2>Your everyday care<br />starts here.</h2>
-              <p>Explore the official online storefront.</p>
-            </div>
-            <a class="button light-button" href="https://the-minute.com/"
-              >Visit The Minute<span aria-hidden="true" class="arrow"
-                >↗</span
-              ></a
-            >
-          </div>
-        </section>
-      </section>
-      <section
-        class="view view-at-home"
-        data-view="/for-consumers/the-minute-at-home"
-        data-title="The Minute at Home"
-        hidden
-      >
-        <section class="page-head shell">
-          <nav aria-label="Breadcrumb" class="breadcrumb">
-            <a href="#/">Home</a><span aria-hidden="true">/</span
-            ><a href="#/for-consumers">For Consumers</a
-            ><span aria-hidden="true">/</span
-            ><span aria-current="page" data-crumb>The Minute at Home</span>
-          </nav>
-          <div class="page-hero-grid">
-            <div class="page-intro reveal">
-              <p class="eyebrow">The Minute at Home</p>
-              <h1 tabindex="-1" aria-label="Care, closer to home.">
-                Care, closer<br />
-                <em>to home.</em>
-              </h1>
-              <p class="lead">
-                Discover The Minute at Home and start a conversation about
-                at-home healthcare services and availability.
-              </p>
-              <a class="button" href="#/contact-us?interest=at-home"
-                >Enquire about availability<span
-                  aria-hidden="true"
-                  class="arrow"
-                  >↗</span
-                ></a
-              >
-            </div>
-            <figure class="page-hero-photo reveal">
-              <img
-                class=""
-                src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=85"
-                alt="An older man with his adult daughter at home"
-                width="1000"
-                height="1000"
-                decoding="async"
-                loading="eager"
-              />
-            </figure>
-          </div>
-        </section>
-        <section class="shell section purpose-grid reveal">
-          <p class="eyebrow">At home</p>
-          <div>
-            <h2>Every home.<br />Different needs.</h2>
-            <p>
-              Care is personal. Explore what The Minute at Home may be able to
-              support and ask about current services. Availability and service
-              details will be confirmed during your enquiry.
-            </p>
-          </div>
-        </section>
-        <section class="shell section steps-section">
-          <div class="section-intro reveal">
-            <h2>Start with a conversation.</h2>
-          </div>
-          <div class="step-list">
-            <article class="step reveal">
-              <span class="step-rule" aria-hidden="true"></span>
-              <h3>Tell us your interest</h3>
-              <p>
-                Choose The Minute at Home in the general enquiry form. Please do
-                not include personal medical information.
-              </p>
-            </article>
-            <article class="step reveal">
-              <span class="step-rule" aria-hidden="true"></span>
-              <h3>Explore availability</h3>
-              <p>
-                Speak with the team about the current service offering and areas
-                of availability.
-              </p>
-            </article>
-            <article class="step reveal">
-              <span class="step-rule" aria-hidden="true"></span>
-              <h3>Understand next steps</h3>
-              <p>
-                Receive clear information about the appropriate approved service
-                or channel.
-              </p>
-            </article>
-          </div>
-        </section>
-        <section class="shell section faq-section">
-          <div class="faq-head reveal"><h2>A few common questions.</h2></div>
-          <div class="faq-items">
-            <details class="faq reveal">
-              <summary>
-                Which services are available at home?<span
-                  class="plus"
-                  aria-hidden="true"
-                ></span>
-              </summary>
-              <p>
-                Specific services and availability must be confirmed with the
-                team. Please use our enquiry channel.
-              </p>
-            </details>
-            <details class="faq reveal">
-              <summary>
-                Can I book a clinical appointment here?<span
-                  class="plus"
-                  aria-hidden="true"
-                ></span>
-              </summary>
-              <p>
-                This corporate page does not provide medical booking or
-                emergency assistance.
-              </p>
-            </details>
-          </div>
-        </section>
-        <section class="closing">
-          <div class="shell closing-inner reveal">
-            <div>
-              <h2>Bring care closer.</h2>
-              <p>Enquire about The Minute at Home.</p>
-            </div>
-            <a class="button light-button" href="#/contact-us?interest=at-home"
-              >Start an enquiry<span aria-hidden="true" class="arrow"
-                >↗</span
-              ></a
-            >
-          </div>
-        </section>
-      </section>
-      <section
-        class="view view-business-index"
-        data-view="/for-businesses"
-        data-title="For Businesses"
-        hidden
-      >
-        <section class="page-head shell">
-          <nav aria-label="Breadcrumb" class="breadcrumb">
-            <a href="#/">Home</a><span aria-hidden="true">/</span
-            ><span aria-current="page" data-crumb>For Businesses</span>
-          </nav>
-          <div class="page-hero-grid">
-            <div class="page-intro reveal">
-              <p class="eyebrow">For Businesses</p>
-              <h1 tabindex="-1" aria-label="Better care. Built together.">
-                Better care.<br />
-                <em>Built together.</em>
-              </h1>
-              <p class="lead">
-                Connect your business with The Minute Corporation. Explore
-                opportunities for retailers, brands and advertisers.
-              </p>
-              <a
-                class="button"
-                href="#/for-businesses?section=business-services"
-                >Explore partnerships<span aria-hidden="true" class="arrow"
-                  >↗</span
-                ></a
-              >
-            </div>
-            <figure class="page-hero-photo reveal">
-              <img
-                class=""
-                src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1200&q=85"
-                alt="A group of Indian business colleagues discussing products"
-                width="1000"
-                height="1000"
-                decoding="async"
-                loading="eager"
-              />
-            </figure>
-          </div>
-        </section>
-        <section class="shell section" id="business-services">
-          <div class="section-intro reveal">
-            <h2>Three ways to work together.</h2>
-          </div>
-          <article class="feature-row reveal">
-            <div class="feature-visual">
-              <figure class="photo">
-                <img
-                  class=""
-                  src="https://images.unsplash.com/photo-1576602976047-174e57a47881?auto=format&fit=crop&w=1000&q=85"
-                  alt="A neighbourhood pharmacist"
-                  width="1000"
-                  height="1000"
-                  decoding="async"
-                  loading="lazy"
-                />
-              </figure>
-            </div>
-            <div class="feature-content">
-              <h2>The Minute For Retail</h2>
-              <p>
-                Explore a digital commerce partnership for independent
-                pharmacies and retailers.
-              </p>
-              <a class="text-link" href="#/for-businesses/retail"
-                >Explore retail partnerships<span
-                  aria-hidden="true"
-                  class="arrow"
-                  >↗</span
-                ></a
-              >
-            </div>
-          </article>
-          <article class="feature-row reverse reveal">
-            <div class="feature-visual">
-              <figure class="photo">
-                <img
-                  class=""
-                  src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=1000&q=85"
-                  alt="Thoughtfully arranged wellness products"
-                  width="1000"
-                  height="1000"
-                  decoding="async"
-                  loading="lazy"
-                />
-              </figure>
-            </div>
-            <div class="feature-content">
-              <h2>The Minute For Brands</h2>
-              <p>
-                Start a conversation about collaboration and product visibility
-                in healthcare and wellness.
-              </p>
-              <a class="text-link" href="#/for-businesses/brands"
-                >Explore brand partnerships<span
-                  aria-hidden="true"
-                  class="arrow"
-                  >↗</span
-                ></a
-              >
-            </div>
-          </article>
-          <article class="feature-row reveal">
-            <div class="feature-visual">
-              <figure class="photo">
-                <img
-                  class=""
-                  src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1000&q=85"
-                  alt="Advertising team discussing a campaign"
-                  width="1000"
-                  height="1000"
-                  decoding="async"
-                  loading="lazy"
-                />
-              </figure>
-            </div>
-            <div class="feature-content">
-              <h2>The Minute Ads</h2>
-              <p>
-                Discuss meaningful, privacy-conscious promotional opportunities
-                with The Minute.
-              </p>
-              <a class="text-link" href="#/for-businesses/ads"
-                >Explore advertising<span aria-hidden="true" class="arrow"
-                  >↗</span
-                ></a
-              >
-            </div>
-          </article>
-        </section>
-        <section class="closing">
-          <div class="shell closing-inner reveal">
-            <div>
-              <h2>Good partnerships<br />start with a conversation.</h2>
-              <p>
-                Tell us about your business and the opportunity you would like
-                to explore.
-              </p>
-            </div>
-            <a class="button light-button" href="#/contact-us"
-              >Get in touch<span aria-hidden="true" class="arrow">↗</span></a
-            >
-          </div>
-        </section>
-      </section>
-      <section
-        class="view view-retail"
-        data-view="/for-businesses/retail"
-        data-title="The Minute For Retail"
-        hidden
-      >
-        <section class="page-head shell">
-          <nav aria-label="Breadcrumb" class="breadcrumb">
-            <a href="#/">Home</a><span aria-hidden="true">/</span
-            ><a href="#/for-businesses">For Businesses</a
-            ><span aria-hidden="true">/</span
-            ><span aria-current="page" data-crumb>The Minute For Retail</span>
-          </nav>
-          <div class="page-hero-grid">
-            <div class="page-intro reveal">
-              <p class="eyebrow">The Minute For Retail</p>
-              <h1
-                tabindex="-1"
-                aria-label="Your neighbourhood. Our shared future."
-              >
-                Your neighbourhood.<br />
-                <em>Our shared future.</em>
-              </h1>
-              <p class="lead">
-                The Minute For Retail is a place for independent pharmacies and
-                retailers to explore partnership opportunities in a connected
-                healthcare commerce ecosystem.
-              </p>
-              <a class="button" href="#/contact-us?interest=retail"
-                >Become a retail partner<span aria-hidden="true" class="arrow"
-                  >↗</span
-                ></a
-              >
-            </div>
-            <figure class="page-hero-photo reveal">
-              <img
-                class=""
-                src="https://images.unsplash.com/photo-1631549916768-4119b2e5f926?auto=format&fit=crop&w=1200&q=85"
-                alt="A pharmacist in a local pharmacy"
-                width="1000"
-                height="1000"
-                decoding="async"
-                loading="eager"
-              />
-            </figure>
-          </div>
-        </section>
-        <section class="shell section purpose-grid reveal">
-          <p class="eyebrow">For retail partners</p>
-          <div>
-            <h2>Local care.<br />New connections.</h2>
-            <p>
-              Healthcare retail is built on relationships. Explore opportunities
-              for discoverability, partner onboarding and operational
-              coordination, subject to the approved partnership model.
-            </p>
-          </div>
-        </section>
-        <section class="shell section steps-section">
-          <div class="section-intro reveal">
-            <h2>How partnership works.</h2>
-          </div>
-          <div class="step-list">
-            <article class="step reveal">
-              <span class="step-rule" aria-hidden="true"></span>
-              <h3>Express interest</h3>
-              <p>Tell us about your pharmacy or retail business.</p>
-            </article>
-            <article class="step reveal">
-              <span class="step-rule" aria-hidden="true"></span>
-              <h3>Discuss requirements</h3>
-              <p>
-                Explore fit, operational requirements and the available
-                partnership options with the team.
-              </p>
-            </article>
-            <article class="step reveal">
-              <span class="step-rule" aria-hidden="true"></span>
-              <h3>Agree the next steps</h3>
-              <p>Review the appropriate terms and next steps together.</p>
-            </article>
-          </div>
-        </section>
-        <section class="shell section faq-section">
-          <div class="faq-head reveal"><h2>A few common questions.</h2></div>
-          <div class="faq-items">
-            <details class="faq reveal">
-              <summary>
-                Who can enquire?<span class="plus" aria-hidden="true"></span>
-              </summary>
-              <p>
-                Independent pharmacies and healthcare retailers can start a
-                partnership conversation.
-              </p>
-            </details>
-            <details class="faq reveal">
-              <summary>
-                Are fees or commissions fixed?<span
-                  class="plus"
-                  aria-hidden="true"
-                ></span>
-              </summary>
-              <p>
-                Commercial terms and eligibility will be confirmed through the
-                partnership process.
-              </p>
-            </details>
-          </div>
-        </section>
-        <section class="closing">
-          <div class="shell closing-inner reveal">
-            <div>
-              <h2>Let's talk retail.</h2>
-              <p>Start your partnership enquiry.</p>
-            </div>
-            <a class="button light-button" href="#/contact-us?interest=retail"
-              >Become a retail partner<span aria-hidden="true" class="arrow"
-                >↗</span
-              ></a
-            >
-          </div>
-        </section>
-      </section>
-      <section
-        class="view view-brands"
-        data-view="/for-businesses/brands"
-        data-title="The Minute For Brands"
-        hidden
-      >
-        <section class="page-head shell">
-          <nav aria-label="Breadcrumb" class="breadcrumb">
-            <a href="#/">Home</a><span aria-hidden="true">/</span
-            ><a href="#/for-businesses">For Businesses</a
-            ><span aria-hidden="true">/</span
-            ><span aria-current="page" data-crumb>The Minute For Brands</span>
-          </nav>
-          <div class="page-hero-grid">
-            <div class="page-intro reveal">
-              <p class="eyebrow">The Minute For Brands</p>
-              <h1
-                tabindex="-1"
-                aria-label="Meaningful brands. Thoughtful reach."
-              >
-                Meaningful brands.<br />
-                <em>Thoughtful reach.</em>
-              </h1>
-              <p class="lead">
-                The Minute For Brands opens a conversation with healthcare,
-                wellness and consumer product companies interested in commercial
-                partnerships.
-              </p>
-              <a class="button" href="#/contact-us?interest=brands"
-                >Partner with The Minute<span aria-hidden="true" class="arrow"
-                  >↗</span
-                ></a
-              >
-            </div>
-            <figure class="page-hero-photo reveal">
-              <img
-                class=""
-                src="https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=1200&q=85"
-                alt="Minimal, unbranded wellness and skincare packaging"
-                width="1000"
-                height="1000"
-                decoding="async"
-                loading="eager"
-              />
-            </figure>
-          </div>
-        </section>
-        <section class="shell section purpose-grid reveal">
-          <p class="eyebrow">For brands</p>
-          <div>
-            <h2>Build relationships,<br />not just visibility.</h2>
-            <p>
-              Explore where your products and ambitions align with The Minute's
-              healthcare ecosystem. Partnership opportunities and scope are
-              discussed with the team; commercial arrangements are not assumed.
-            </p>
-          </div>
-        </section>
-        <section class="shell section steps-section">
-          <div class="section-intro reveal">
-            <h2>Explore a collaboration.</h2>
-          </div>
-          <div class="step-list">
-            <article class="step reveal">
-              <span class="step-rule" aria-hidden="true"></span>
-              <h3>Introduce your brand</h3>
-              <p>
-                Share your company, product category and partnership interest.
-              </p>
-            </article>
-            <article class="step reveal">
-              <span class="step-rule" aria-hidden="true"></span>
-              <h3>Identify the fit</h3>
-              <p>
-                Discuss the approved opportunities suited to your brand and
-                customers.
-              </p>
-            </article>
-            <article class="step reveal">
-              <span class="step-rule" aria-hidden="true"></span>
-              <h3>Plan together</h3>
-              <p>Agree on a shared direction, scope and commercial terms.</p>
-            </article>
-          </div>
-        </section>
-        <section class="closing">
-          <div class="shell closing-inner reveal">
-            <div>
-              <h2>Let's build<br />something meaningful.</h2>
-              <p>Tell us about your brand and partnership interest.</p>
-            </div>
-            <a class="button light-button" href="#/contact-us?interest=brands"
-              >Partner with The Minute<span aria-hidden="true" class="arrow"
-                >↗</span
-              ></a
-            >
-          </div>
-        </section>
-      </section>
-      <section
-        class="view view-ads"
-        data-view="/for-businesses/ads"
-        data-title="The Minute Ads"
-        hidden
-      >
-        <section class="page-head shell">
-          <nav aria-label="Breadcrumb" class="breadcrumb">
-            <a href="#/">Home</a><span aria-hidden="true">/</span
-            ><a href="#/for-businesses">For Businesses</a
-            ><span aria-hidden="true">/</span
-            ><span aria-current="page" data-crumb>The Minute Ads</span>
-          </nav>
-          <div class="page-hero-grid">
-            <div class="page-intro reveal">
-              <p class="eyebrow">The Minute Ads</p>
-              <h1 tabindex="-1" aria-label="Make your message matter.">
-                Make your message<br />
-                <em>matter.</em>
-              </h1>
-              <p class="lead">
-                The Minute Ads is an enquiry-first channel for brands interested
-                in exploring responsible advertising and promotional
-                partnerships.
-              </p>
-              <a class="button" href="#/contact-us?interest=ads"
-                >Discuss an advertising campaign<span
-                  aria-hidden="true"
-                  class="arrow"
-                  >↗</span
-                ></a
-              >
-            </div>
-            <figure class="page-hero-photo reveal">
-              <img
-                class=""
-                src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=1200&q=85"
-                alt="Two colleagues discussing a creative campaign at a desk"
-                width="1000"
-                height="1000"
-                decoding="async"
-                loading="eager"
-              />
-            </figure>
-          </div>
-        </section>
-        <section class="shell section purpose-grid reveal">
-          <p class="eyebrow">The Minute Ads</p>
-          <div>
-            <h2>Advertising with<br />care in mind.</h2>
-            <p>
-              Explore relevant advertising opportunities and discuss your
-              campaign objectives. Available formats, placements, reporting and
-              commercial terms can be confirmed directly with the team.
-            </p>
-          </div>
-        </section>
-        <section class="feature-band">
-          <div class="shell section">
-            <div class="section-intro reveal"><h2>What matters to us.</h2></div>
-            <div class="info-rows">
-              <article class="info-row reveal">
-                <h3>Relevance</h3>
-                <p>
-                  Start from what is useful to people, rather than intrusive
-                  promotion.
-                </p>
-              </article>
-              <article class="info-row reveal">
-                <h3>Clarity</h3>
-                <p>
-                  Agree on scope, message, format and expectations before a
-                  campaign.
-                </p>
-              </article>
-              <article class="info-row reveal">
-                <h3>Privacy</h3>
-                <p>
-                  Avoid advertising based on sensitive personal health or
-                  prescription data.
-                </p>
-              </article>
-            </div>
-          </div>
-        </section>
-        <section class="closing">
-          <div class="shell closing-inner reveal">
-            <div>
-              <h2>Have a campaign<br />in mind?</h2>
-              <p>Share your objectives with us.</p>
-            </div>
-            <a class="button light-button" href="#/contact-us?interest=ads"
-              >Discuss advertising<span aria-hidden="true" class="arrow"
-                >↗</span
-              ></a
-            >
-          </div>
-        </section>
-      </section>
-      <section
-        class="view view-foundation"
-        data-view="/foundation"
-        data-title="Foundation"
-        hidden
-      >
-        <section class="page-head shell">
-          <nav aria-label="Breadcrumb" class="breadcrumb">
-            <a href="#/">Home</a><span aria-hidden="true">/</span
-            ><span aria-current="page" data-crumb>Foundation</span>
-          </nav>
-          <div class="page-hero-grid">
-            <div class="page-intro reveal">
-              <p class="eyebrow">The Minute Foundation</p>
-              <h1
-                tabindex="-1"
-                aria-label="Care should be within everyone's reach."
-              >
-                Care should be<br />
-                <em>within everyone's reach.</em>
-              </h1>
-              <p class="lead">
-                The Minute Foundation aims to connect people who need healthcare
-                essentials with those willing to contribute eligible items.
-              </p>
-              <a class="button" href="#/foundation?section=foundation-actions"
-                >Explore how to help<span aria-hidden="true" class="arrow"
-                  >↗</span
-                ></a
-              >
-            </div>
-            <figure class="page-hero-photo reveal">
-              <img
-                class=""
-                src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=1200&q=85"
-                alt="Three community volunteers organising sealed packages of basic healthcare essentials"
-                width="1000"
-                height="1000"
-                decoding="async"
-                loading="eager"
-              />
-            </figure>
-          </div>
-        </section>
-        <section class="shell section purpose-grid reveal">
-          <p class="eyebrow">Our shared responsibility</p>
-          <div>
-            <h2>Because small acts<br />can matter.</h2>
-            <p>
-              The Foundation focuses on meaningful, tangible contributions
-              rather than monetary donations. Eligible support requests and
-              contributions are subject to review and responsible handling.
-            </p>
-          </div>
-        </section>
-        <section class="shell section" id="foundation-actions">
-          <div class="section-intro reveal">
-            <h2>Two ways to make a difference.</h2>
-          </div>
-          <div class="action-grid reveal">
-            <article>
-              <h3>Apply for support.</h3>
-              <p>
-                Visit the Foundation's official page to find out about its
-                support process and eligibility.
-              </p>
-              <a
-                class="button outline-button"
-                href="https://the-minute.com/pages/foundation"
-                >Apply for support<span aria-hidden="true" class="arrow"
-                  >↗</span
-                ></a
-              >
-            </article>
-            <article>
-              <h3>Donate eligible essentials.</h3>
-              <p>
-                Learn about approved contributions and safe handling. The
-                Foundation does not accept monetary donations.
-              </p>
-              <a
-                class="button outline-button"
-                href="https://the-minute.com/pages/foundation"
-                >Explore contributions<span aria-hidden="true" class="arrow"
-                  >↗</span
-                ></a
-              >
-            </article>
-          </div>
-        </section>
-        <section class="shell section faq-section">
-          <div class="faq-head reveal"><h2>A few common questions.</h2></div>
-          <div class="faq-items">
-            <details class="faq reveal">
-              <summary>
-                Can I donate money?<span class="plus" aria-hidden="true"></span>
-              </summary>
-              <p>
-                The Foundation's published approach is to accept eligible
-                healthcare essentials, not monetary donations.
-              </p>
-            </details>
-            <details class="faq reveal">
-              <summary>
-                Can I send any medicine?<span
-                  class="plus"
-                  aria-hidden="true"
-                ></span>
-              </summary>
-              <p>
-                Items must meet the Foundation's eligibility and safety review
-                requirements. Consult the official Foundation page before
-                contributing.
-              </p>
-            </details>
-          </div>
-        </section>
-        <section class="closing">
-          <div class="shell closing-inner reveal">
-            <div>
-              <h2>Care, shared.</h2>
-              <p>
-                For general enquiries about the Foundation, start a
-                conversation.
-              </p>
-            </div>
-            <a
-              class="button light-button"
-              href="#/contact-us?interest=foundation"
-              >Contact the Foundation<span aria-hidden="true" class="arrow"
-                >↗</span
-              ></a
-            >
-          </div>
-        </section>
-      </section>
-      <section
-        class="view view-contact"
-        data-view="/contact-us"
-        data-title="Contact Us"
-        hidden
-      >
-        <section class="shell contact-page">
-          <nav aria-label="Breadcrumb" class="breadcrumb">
-            <a href="#/">Home</a><span aria-hidden="true">/</span
-            ><span aria-current="page" data-crumb>Contact Us</span>
-          </nav>
-          <div class="contact-head reveal">
-            <h1 tabindex="-1" aria-label="Let's talk.">Let's <em>talk.</em></h1>
-            <p class="lead">
-              A question, an idea, or a new partnership? Tell us what you have
-              in mind.
-            </p>
-          </div>
-          <div class="contact-grid">
-            <form id="contact-form" class="contact-form reveal" novalidate>
-              <h2>Start an enquiry.</h2>
-              <p>
-                Tell us a little about yourself and what you're looking for.
-              </p>
-              <div class="form-fields">
-                <div class="field">
-                  <label for="name">Full name <span>*</span></label
-                  ><input
-                    id="name"
-                    name="name"
-                    autocomplete="name"
-                    required
-                  /><span class="field-error" id="name-error"></span>
-                </div>
-                <div class="field">
-                  <label for="email">Email address <span>*</span></label
-                  ><input
-                    id="email"
-                    name="email"
-                    type="email"
-                    autocomplete="email"
-                    required
-                  /><span class="field-error" id="email-error"></span>
-                </div>
-                <div class="field">
-                  <label for="phone">Phone (optional)</label
-                  ><input
-                    id="phone"
-                    name="phone"
-                    type="tel"
-                    autocomplete="tel"
-                  /><span class="field-error" id="phone-error"></span>
-                </div>
-                <div class="field">
-                  <label for="organisation">Organisation (optional)</label
-                  ><input
-                    id="organisation"
-                    name="organisation"
-                    autocomplete="organization"
-                  /><span class="field-error" id="organisation-error"></span>
-                </div>
-                <div class="field full">
-                  <label for="interest">I'm interested in <span>*</span></label
-                  ><select id="interest" name="interest" required>
-                    <option value="">Select an enquiry type</option>
-                    <option value="general">General enquiry</option>
-                    <option value="minute">The Minute</option>
-                    <option value="at-home">The Minute at Home</option>
-                    <option value="retail">Retail partnership</option>
-                    <option value="brands">Brand partnership</option>
-                    <option value="ads">Advertising</option>
-                    <option value="foundation">Foundation</option>
-                    <option value="media">Media / other</option></select
-                  ><span class="field-error" id="interest-error"></span>
-                </div>
-                <div class="field full">
-                  <label for="message">Your message <span>*</span></label
-                  ><textarea
-                    id="message"
-                    name="message"
-                    rows="5"
-                    required
-                    maxlength="1500"
-                    placeholder="How can we help?"
-                  ></textarea
-                  ><span class="field-error" id="message-error"></span>
-                </div>
-                <div class="field full">
-                  <p class="form-notice">
-                    Please do not include medical records, prescriptions,
-                    diagnoses or other sensitive health information here. This
-                    form is not for emergencies.
-                  </p>
-                </div>
-                <div class="honey" aria-hidden="true">
-                  <label for="company-website">Leave blank</label
-                  ><input
-                    id="company-website"
-                    name="website"
-                    tabindex="-1"
-                    autocomplete="off"
                   />
                 </div>
-                <div class="field full">
-                  <label class="consent"
-                    ><input
-                      type="checkbox"
-                      id="consent"
-                      name="consent"
-                      required
-                    /><span
-                      >I agree to be contacted about this enquiry.</span
-                    ></label
-                  ><span class="field-error" id="consent-error"></span>
+              </a>
+            </div>
+          </section>
+
+          <section class="manifesto" id="purpose">
+            <div class="shell manifesto-inner">
+              <div class="manifesto-grid reveal">
+                <p class="eyebrow">Our purpose</p>
+                <h2>Life moves fast.<br />Care should move <em>with it.</em></h2>
+                <div class="manifesto-copy">
+                  <p>
+                    Getting the care you need should be simpler. We are building connections between people, healthcare essentials, businesses and the communities they serve.
+                  </p>
+                  <a class="text-link light-link" href="who-we-are.html">
+                    Who we are
+                  </a>
                 </div>
               </div>
-              <button class="button" type="submit">
-                Send enquiry<span aria-hidden="true" class="arrow">↗</span>
-              </button>
-              <div class="form-status" role="status" aria-live="polite">
-                Corporate enquiry delivery is not yet configured. The form
-                validates locally; for consumer support, use the official retail
-                contact details.
+              <div class="manifesto-image reveal">
+                <img
+                  src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&amp;fit=crop&amp;w=1400&amp;q=85"
+                  alt="An everyday moment of care between a woman and her mother"
+                  width="1400"
+                  height="900"
+                  decoding="async"
+                  loading="lazy"
+                />
               </div>
-            </form>
-            <aside class="contact-info reveal">
+            </div>
+          </section>
+
+          <section class="shell section ecosystem" id="ecosystem">
+            <div class="section-intro reveal">
+              <h2>One ecosystem.<br />Many ways to care.</h2>
+              <p>Discover the right connection for you.</p>
+            </div>
+            <div class="ecosystem-widget reveal">
+              <div role="tablist" aria-label="Explore our ecosystem" class="eco-tabs">
+                <button role="tab" aria-selected="true" aria-controls="eco-consumers" id="tab-consumers" tabindex="0" type="button">
+                  <span>For Consumers</span>
+                </button>
+                <button role="tab" aria-selected="false" aria-controls="eco-businesses" id="tab-businesses" tabindex="-1" type="button">
+                  <span>For Businesses</span>
+                </button>
+                <button role="tab" aria-selected="false" aria-controls="eco-foundation" id="tab-foundation" tabindex="-1" type="button">
+                  <span>Foundation</span>
+                </button>
+              </div>
+              <div role="tabpanel" id="eco-consumers" aria-labelledby="tab-consumers" class="eco-panel" tabindex="0">
+                <div class="eco-panel-text">
+                  <h3>Healthcare for the moments that matter.</h3>
+                  <p>
+                    Explore convenient access to everyday essentials and the services bringing care closer to home.
+                  </p>
+                  <div class="eco-service-links">
+                    <a class="text-link" href="the-minute.html">
+                      The Minute
+                    </a>
+                    <a class="text-link" href="the-minute-at-home.html">
+                      The Minute at Home
+                    </a>
+                  </div>
+                  <a class="text-link" href="for-consumers.html">
+                    Explore consumer services
+                  </a>
+                </div>
+                <figure class="photo">
+                  <img
+                    src="https://images.unsplash.com/photo-1585435557343-3b092031a831?auto=format&amp;fit=crop&amp;w=1000&amp;q=85"
+                    alt="A woman looking through a healthcare delivery bag"
+                    width="1000"
+                    height="1000"
+                    decoding="async"
+                    loading="lazy"
+                  />
+                </figure>
+              </div>
+              <div role="tabpanel" id="eco-businesses" aria-labelledby="tab-businesses" class="eco-panel" hidden tabindex="0">
+                <div class="eco-panel-text">
+                  <h3>Better connections. Better opportunities.</h3>
+                  <p>Discover how retailers, brands and advertisers can start a conversation with The Minute.</p>
+                  <div class="eco-service-links">
+                    <a class="text-link" href="the-minute-for-retail.html">
+                      The Minute For Retail 
+                    </a>
+                    <a class="text-link" href="the-minute-for-brands.html">
+                      The Minute For Brands 
+                    </a>
+                    <a class="text-link" href="the-minute-ads.html">
+                      The Minute Ads
+                    </a>
+                  </div>
+                  <a class="text-link" href="for-businesses.html">
+                    Explore business services
+                  </a>
+                </div>
+                <figure class="photo">
+                  <img
+                    src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&amp;fit=crop&amp;w=1000&amp;q=85"
+                    alt="A small business team discussing products"
+                    width="1000"
+                    height="1000"
+                    decoding="async"
+                    loading="lazy"
+                  />
+                </figure>
+              </div>
+              <div role="tabpanel" id="eco-foundation" aria-labelledby="tab-foundation" class="eco-panel" hidden tabindex="0">
+                <div class="eco-panel-text">
+                  <h3>Small acts of care. Meaningful change.</h3>
+                  <p>Connect people seeking healthcare essentials with eligible contributions.</p>
+                  <div class="eco-service-links">
+                    <a class="text-link" href="foundation.html">
+                      Apply for support 
+                    </a>
+                    <a class="text-link" href="foundation.html">
+                      Donate eligible essentials 
+                    </a>
+                  </div>
+                  <a class="text-link" href="foundation.html">
+                    Explore the Foundation
+                  </a>
+                </div>
+                <figure class="photo">
+                  <img
+                    src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&amp;fit=crop&amp;w=1000&amp;q=85"
+                    alt="Volunteers organising sealed healthcare packages"
+                    width="1000"
+                    height="1000"
+                    decoding="async"
+                    loading="lazy"
+                  />
+                </figure>
+              </div>
+            </div>
+          </section>
+
+          <section class="shell section approach">
+            <div class="approach-head reveal">
+              <h2>Built around what matters.</h2>
+              <p>Better connections begin with the everyday needs of people.</p>
+            </div>
+            <div class="approach-list reveal">
+              <article>
+                <h3>Accessibility</h3>
+                <p>Making everyday healthcare easier to reach.</p>
+              </article>
+              <article>
+                <h3>Dependability</h3>
+                <p>Focusing on a reliable experience, from enquiry to support.</p>
+              </article>
+              <article>
+                <h3>Privacy</h3>
+                <p>Respecting the personal nature of healthcare.</p>
+              </article>
+              <article>
+                <h3>Empathy</h3>
+                <p>Putting people and their needs first.</p>
+              </article>
+            </div>
+          </section>
+
+          <section class="consumer-band">
+            <div class="shell section">
+              <div class="section-intro reveal">
+                <h2>Care that fits<br />your life.</h2>
+                <p>Two ways to explore The Minute's consumer services, designed around everyday needs.</p>
+              </div>
+              <div class="consumer-editorial">
+                <article class="consumer-story reveal">
+                  <a class="story-photo" href="the-minute.html" tabindex="-1" aria-hidden="true">
+                    <img
+                      src="https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"
+                      alt="A father checking everyday essentials with his daughter nearby"
+                      width="1400"
+                      height="900"
+                      decoding="async"
+                      loading="lazy"
+                    />
+                  </a>
+                  <div class="story-copy">
+                    <p class="eyebrow">The Minute</p>
+                    <h3>One less thing to worry about.</h3>
+                    <p>
+                      Explore medicines, wellness products and everyday essentials through The Minute's official storefront.
+                    </p>
+                    <a class="text-link" href="the-minute.html">
+                      Discover The Minute
+                    </a>
+                  </div>
+                </article>
+                <article class="consumer-story reveal">
+                  <a class="story-photo" href="the-minute-at-home.html" tabindex="-1" aria-hidden="true">
+                    <img
+                      src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"
+                      alt="An older man sharing a quiet moment at home with his daughter"
+                      width="1400"
+                      height="900"
+                      decoding="async"
+                      loading="lazy"
+                    />
+                  </a>
+                  <div class="story-copy">
+                    <p class="eyebrow">The Minute at Home</p>
+                    <h3>Care, closer to home.</h3>
+                    <p>
+                      Explore at-home services and enquire about availability that fits the needs of you and your family.
+                    </p>
+                    <a class="text-link" href="the-minute-at-home.html">
+                      Meet The Minute at Home
+                    </a>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <section class="business-band">
+            <div class="shell section">
+              <div class="section-intro reveal">
+                <h2>Better care.<br />Built together.</h2>
+                <p>
+                  Explore opportunities for retailers, brands and advertisers in a connected healthcare ecosystem.
+                </p>
+              </div>
+              <div class="business-explorer reveal">
+                <div class="business-preview" aria-hidden="true">
+                  <img
+                    class="business-preview-img"
+                    src="https://images.unsplash.com/photo-1576602976047-174e57a47881?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"
+                    alt=""
+                    width="1400"
+                    height="900"
+                    decoding="async"
+                    loading="lazy"
+                  />
+                  <img
+                    class="business-preview-img"
+                    src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"
+                    alt=""
+                    width="1400"
+                    height="900"
+                    decoding="async"
+                    loading="lazy"
+                    hidden
+                  />
+                  <img
+                    class="business-preview-img"
+                    src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"
+                    alt=""
+                    width="1400"
+                    height="900"
+                    decoding="async"
+                    loading="lazy"
+                    hidden
+                  />
+                </div>
+                <div class="business-list">
+                  <a class="business-service" href="the-minute-for-retail.html" data-preview="0">
+                    <div>
+                      <h3>The Minute For Retail</h3>
+                      <p>Retail and pharmacy partnerships.</p>
+                    </div>
+                    <span class="round-arrow" aria-hidden="true">↗</span>
+                  </a>
+                  <a class="business-service" href="the-minute-for-brands.html" data-preview="1">
+                    <div>
+                      <h3>The Minute For Brands</h3>
+                      <p>Thoughtful commercial collaborations.</p>
+                    </div>
+                    <span class="round-arrow" aria-hidden="true">↗</span>
+                  </a>
+                  <a class="business-service" href="the-minute-ads.html" data-preview="2">
+                    <div>
+                      <h3>The Minute Ads</h3>
+                      <p>Responsible advertising enquiries.</p>
+                    </div>
+                    <span class="round-arrow" aria-hidden="true">↗</span>
+                  </a>
+                  <a class="text-link light-link" href="for-businesses.html">
+                    Explore business services
+                  </a>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="shell section foundation-spotlight">
+            <div class="foundation-visual reveal">
               <figure class="photo">
                 <img
-                  class=""
-                  src="https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&w=1200&q=85"
-                  alt="A woman at a calm customer welcome desk"
-                  width="1000"
-                  height="1000"
+                  src="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&amp;fit=crop&amp;w=1300&amp;q=85"
+                  alt="Community volunteers organising sealed healthcare essentials"
+                  width="1400"
+                  height="900"
                   decoding="async"
                   loading="lazy"
                 />
               </figure>
-              <h2>For consumer orders</h2>
+            </div>
+            <div class="foundation-copy reveal">
+              <p class="eyebrow">The Minute Foundation</p>
+              <h2>Care should be within everyone's reach.</h2>
               <p>
-                Visit The Minute's official store for medicine orders, delivery
-                and retail support.
+                We believe essential healthcare should be more accessible. The Foundation brings together people seeking support and those who can contribute eligible healthcare essentials.
               </p>
-              <a class="text-link" href="https://the-minute.com/"
-                >Visit the official store<span aria-hidden="true" class="arrow"
-                  >↗</span
-                ></a
-              >
-              <div class="support-links">
-                <a href="tel:+919930116033">+91 99301 16033</a
-                ><a href="mailto:theminutepharmacy@gmail.com"
-                  >theminutepharmacy@gmail.com</a
-                >
+              <a class="button outline-button" href="foundation.html">
+                Explore the Foundation
+              </a>
+            </div>
+          </section>
+
+          <section class="closing">
+            <div class="shell closing-inner reveal">
+              <div>
+                <h2>Let's make every<br />minute count.</h2>
+                <p>Find the right service, explore a partnership or start a conversation.</p>
               </div>
-            </aside>
+              <a class="button dark-button" href="contact-us.html">
+                Get in touch
+              </a>
+            </div>
+          </section>
+        </main>
+
+        <!-- Site Footer -->
+        <footer class="site-footer">
+          <div class="shell footer-grid">
+            <div class="footer-brand">
+              <a class="logo" href="/index.html" aria-label="The Minute Corporation home">
+                <img
+                  class="logo-image"
+                  src="assets/logo/tmc-logo.png"
+                  alt="The Minute Corporation"
+                  width="180"
+                  height="48"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <p>A more connected healthcare ecosystem.</p>
+              <div class="social-links">
+                <a href="https://www.instagram.com/theminutecare/" target="_blank" rel="noopener">
+                  Instagram
+                </a>
+                <a href="https://www.linkedin.com/company/theminute/" target="_blank" rel="noopener">
+                  LinkedIn
+                </a>
+              </div>
+            </div>
+
+            <div>
+              <h2>Corporation</h2>
+              <a href="who-we-are.html">Who We Are</a>
+              <a href="foundation.html">Foundation</a>
+              <a href="contact-us.html">Contact Us</a>
+            </div>
+
+            <div>
+              <h2>For Consumers</h2>
+              <a href="the-minute.html">The Minute</a>
+              <a href="the-minute-at-home.html">The Minute at Home</a>
+              <a href="https://the-minute.com/" target="_blank" rel="noopener">
+                Visit the store
+              </a>
+            </div>
+
+            <div>
+              <h2>For Businesses</h2>
+              <a href="the-minute-for-retail.html">The Minute For Retail</a>
+              <a href="the-minute-for-brands.html">The Minute For Brands</a>
+              <a href="the-minute-ads.html">The Minute Ads</a>
+            </div>
           </div>
-        </section>
-      </section>
-      <section
-        class="view view-notfound"
-        data-view="/404"
-        data-title="Page not found"
-        hidden
-      >
-        <section class="shell section not-found">
-          <h1 tabindex="-1" aria-label="Page not found.">Page not found.</h1>
-          <p>Let’s get you back to the right place.</p>
-          <a class="button" href="#/"
-            >Go to Home<span aria-hidden="true" class="arrow">↗</span></a
-          >
-        </section>
-      </section>
-    </main>
-    <footer class="site-footer">
-      <div class="shell footer-grid">
-        <div class="footer-brand">
-          <a class="logo" href="#/" aria-label="The Minute Corporation home"
-            ><img
-              class="logo-image"
-              src="assets/logo/tmc-logo.png"
-              alt="The Minute Corporation"
-              width="180"
-              height="48"
-              loading="eager"
-              decoding="async"
-          /></a>
-          <p>A more connected healthcare ecosystem.</p>
-          <div class="social-links">
-            <a
-              href="https://www.instagram.com/theminutecare/"
-              target="_blank"
-              rel="noopener"
-              >Instagram<span aria-hidden="true" class="arrow">↗</span></a
-            ><a
-              href="https://www.linkedin.com/company/theminute/"
-              target="_blank"
-              rel="noopener"
-              >LinkedIn<span aria-hidden="true" class="arrow">↗</span></a
-            >
+
+          <div class="shell footer-bottom">
+            <p>© <span id="year">2026</span> The Minute Corporation.</p>
+            <button type="button" class="back-top">
+              Back to top <span aria-hidden="true">↑</span>
+            </button>
           </div>
-        </div>
-        <div>
-          <h2>Corporation</h2>
-          <a href="#/who-we-are">Who We Are</a
-          ><a href="#/foundation">Foundation</a
-          ><a href="#/contact-us">Contact Us</a>
-        </div>
-        <div>
-          <h2>For Consumers</h2>
-          <a href="#/for-consumers/the-minute">The Minute</a
-          ><a href="#/for-consumers/the-minute-at-home">The Minute at Home</a
-          ><a href="https://the-minute.com/" target="_blank" rel="noopener"
-            >Visit the store<span aria-hidden="true" class="arrow">↗</span></a
-          >
-        </div>
-        <div>
-          <h2>For Businesses</h2>
-          <a href="#/for-businesses/retail">The Minute For Retail</a
-          ><a href="#/for-businesses/brands">The Minute For Brands</a
-          ><a href="#/for-businesses/ads">The Minute Ads</a>
-        </div>
-      </div>
-      <div class="shell footer-bottom">
-        <p>© <span id="year">2026</span> The Minute Corporation.</p>
-        <a href="#/who-we-are">Our commitments</a
-        ><button type="button" class="back-top">
-          Back to top <span aria-hidden="true">↑</span>
-        </button>
-      </div>
-    </footer>
+        </footer>
       </div>
     </div>
   </body>

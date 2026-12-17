@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#F8FAF9" />
+    <meta name="description" content="Get in touch with The Minute Corporation for general enquiries, consumer services, retail and brand partnerships, advertising, or Foundation questions." />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Contact Us | The Minute Corporation" />
+    <meta property="og:description" content="A question, an idea, or a new partnership? Start a conversation with The Minute Corporation." />
+
+    <title>Contact Us | The Minute Corporation</title>
+
+    <!-- Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Styles & Scripts -->
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+
+  <body class="view-contact">
+    <a href="#main" class="skip-link">Skip to content</a>
+
+    <div class="site-canvas">
+      <div class="site-frame">
+        <!-- Site Header -->
+        <header class="site-header" id="site-header">
+          <div class="header-inner shell">
+            <a class="logo" href="index.html" aria-label="The Minute Corporation home">
+              <img
+                class="logo-image"
+                src="assets/logo/tmc-logo.png"
+                alt="The Minute Corporation"
+                loading="eager"
+                decoding="async"
+              />
+            </a>
+
+            <button
+              class="menu-toggle"
+              type="button"
+              aria-label="Open navigation"
+              aria-controls="primary-nav"
+              aria-expanded="false"
+            >
+              <span></span>
+              <span></span>
+            </button>
+
+            <nav id="primary-nav" class="primary-nav" aria-label="Main navigation">
+              <ul>
+                <li>
+                  <a class="nav-link active" aria-current="page" href="index.html">Home</a>
+                </li>
+                <li>
+                  <a class="nav-link" href="who-we-are.html">Who We Are</a>
+                </li>
+
+                <li class="nav-group">
+                  <div class="nav-parent">
+                    <a class="nav-link" href="for-consumers.html">For Consumers</a>
+                    <button
+                      class="dropdown-toggle"
+                      type="button"
+                      aria-label="Show consumer services"
+                      aria-controls="consumer-menu"
+                      aria-expanded="false"
+                    >
+                      <span class="chevron" aria-hidden="true"></span>
+                    </button>
+                  </div>
+                  <ul class="dropdown" id="consumer-menu" hidden>
+                    <li>
+                      <a href="the-minute.html">
+                        <span>The Minute<small>Medicines and everyday wellness</small></span>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="the-minute-at-home.html">
+                        <span>The Minute at Home<small>Care closer to everyday life</small></span>
+                      </a>
+                    </li>
+                  </ul>
+                </li>
+
+                <li class="nav-group">
+                  <div class="nav-parent">
+                    <a class="nav-link" href="for-businesses.html">For Businesses</a>
+                    <button
+                      class="dropdown-toggle"
+                      type="button"
+                      aria-label="Show business services"
+                      aria-controls="business-menu"
+                      aria-expanded="false"
+                    >
+                      <span class="chevron" aria-hidden="true"></span>
+                    </button>
+                  </div>
+                  <ul class="dropdown" id="business-menu" hidden>
+                    <li>
+                      <a href="the-minute-for-retail.html">
+                        <span>The Minute For Retail<small>Retail and pharmacy partnerships</small></span>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="the-minute-for-brands.html">
+                        <span>The Minute For Brands<small>Commercial collaborations</small></span>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="the-minute-ads.html">
+                        <span>The Minute Ads<small>Advertising enquiries</small></span>
+                      </a>
+                    </li>
+                  </ul>
+                </li>
+
+                <li>
+                  <a class="nav-link" href="foundation.html">Foundation</a>
+                </li>
+                <li>
+                  <a class="nav-link nav-contact" href="contact-us.html">
+                    Contact Us
+                  </a>
+                </li>
+              </ul>
+            </nav>
+          </div>
+        </header>
+
+        <!-- Main Content -->
+        <main id="main" tabindex="-1">
+          <section class="shell contact-page">
+            <nav aria-label="Breadcrumb" class="breadcrumb">
+              <a href="index.html">Home</a>
+              <span aria-hidden="true">/</span>
+              <span aria-current="page">Contact Us</span>
+            </nav>
+            <div class="contact-head reveal">
+              <h1 tabindex="-1" aria-label="Let's talk.">Let's <em>talk.</em></h1>
+              <p class="lead">A question, an idea, or a new partnership? Tell us what you have in mind.</p>
+            </div>
+            <div class="contact-grid">
+              <form id="contact-form" class="contact-form reveal" novalidate>
+                <h2>Start an enquiry.</h2>
+                <p>Tell us a little about yourself and what you're looking for.</p>
+                <div class="form-fields">
+                  <div class="field">
+                    <label for="name">Full name <span>*</span></label>
+                    <input id="name" name="name" autocomplete="name" required />
+                    <span class="field-error" id="name-error"></span>
+                  </div>
+                  <div class="field">
+                    <label for="email">Email address <span>*</span></label>
+                    <input id="email" name="email" type="email" autocomplete="email" required />
+                    <span class="field-error" id="email-error"></span>
+                  </div>
+                  <div class="field">
+                    <label for="phone">Phone (optional)</label>
+                    <input id="phone" name="phone" type="tel" autocomplete="tel" />
+                    <span class="field-error" id="phone-error"></span>
+                  </div>
+                  <div class="field">
+                    <label for="organisation">Organisation (optional)</label>
+                    <input id="organisation" name="organisation" autocomplete="organization" />
+                    <span class="field-error" id="organisation-error"></span>
+                  </div>
+                  <div class="field full">
+                    <label for="interest">I'm interested in <span>*</span></label>
+                    <select id="interest" name="interest" required>
+                      <option value="">Select an enquiry type</option>
+                      <option value="general">General enquiry</option>
+                      <option value="minute">The Minute</option>
+                      <option value="at-home">The Minute at Home</option>
+                      <option value="retail">Retail partnership</option>
+                      <option value="brands">Brand partnership</option>
+                      <option value="ads">Advertising</option>
+                      <option value="foundation">Foundation</option>
+                      <option value="media">Media / other</option>
+                    </select>
+                    <span class="field-error" id="interest-error"></span>
+                  </div>
+                  <div class="field full">
+                    <label for="message">Your message <span>*</span></label>
+                    <textarea id="message" name="message" rows="5" required maxlength="1500" placeholder="How can we help?"></textarea>
+                    <span class="field-error" id="message-error"></span>
+                  </div>
+                  <div class="field full">
+                    <p class="form-notice">
+                      Please do not include medical records, prescriptions, diagnoses or other sensitive health information here. This form is not for emergencies.
+                    </p>
+                  </div>
+                  <div class="honey" aria-hidden="true">
+                    <label for="company-website">Leave blank</label>
+                    <input id="company-website" name="website" tabindex="-1" autocomplete="off" />
+                  </div>
+                  <div class="field full">
+                    <label class="consent">
+                      <input type="checkbox" id="consent" name="consent" required />
+                      <span>I agree to be contacted about this enquiry.</span>
+                    </label>
+                    <span class="field-error" id="consent-error"></span>
+                  </div>
+                </div>
+                <button class="button" type="submit">
+                  Send enquiry
+                </button>
+                <div class="form-status" role="status" aria-live="polite">
+                  Corporate enquiry delivery is not yet configured. The form validates locally; for consumer support, use the official retail contact details.
+                </div>
+              </form>
+              <aside class="contact-info reveal">
+                <figure class="photo">
+                  <img
+                    src="https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"
+                    alt="A woman at a calm customer welcome desk"
+                    width="1000"
+                    height="1000"
+                    decoding="async"
+                    loading="lazy"
+                  />
+                </figure>
+                <h2>For consumer orders</h2>
+                <p>Visit The Minute's official store for medicine orders, delivery and retail support.</p>
+                <a class="text-link" href="https://the-minute.com/">
+                  Visit the official store 
+                </a>
+                <div class="support-links">
+                  <a href="tel:+919930116033">+91 99301 16033</a>
+                  <a href="mailto:theminutepharmacy@gmail.com">theminutepharmacy@gmail.com</a>
+                </div>
+              </aside>
+            </div>
+          </section>
+        </main>
+
+        <!-- Site Footer -->
+        <footer class="site-footer">
+          <div class="shell footer-grid">
+            <div class="footer-brand">
+              <a class="logo" href="/index.html" aria-label="The Minute Corporation home">
+                <img
+                  class="logo-image"
+                  src="assets/logo/tmc-logo.png"
+                  alt="The Minute Corporation"
+                  width="180"
+                  height="48"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <p>A more connected healthcare ecosystem.</p>
+              <div class="social-links">
+                <a href="https://www.instagram.com/theminutecare/" target="_blank" rel="noopener">
+                  Instagram
+                </a>
+                <a href="https://www.linkedin.com/company/theminute/" target="_blank" rel="noopener">
+                  LinkedIn
+                </a>
+              </div>
+            </div>
+
+            <div>
+              <h2>Corporation</h2>
+              <a href="who-we-are.html">Who We Are</a>
+              <a href="foundation.html">Foundation</a>
+              <a href="contact-us.html">Contact Us</a>
+            </div>
+
+            <div>
+              <h2>For Consumers</h2>
+              <a href="the-minute.html">The Minute</a>
+              <a href="the-minute-at-home.html">The Minute at Home</a>
+              <a href="https://the-minute.com/" target="_blank" rel="noopener">
+                Visit the store
+              </a>
+            </div>
+
+            <div>
+              <h2>For Businesses</h2>
+              <a href="the-minute-for-retail.html">The Minute For Retail</a>
+              <a href="the-minute-for-brands.html">The Minute For Brands</a>
+              <a href="the-minute-ads.html">The Minute Ads</a>
+            </div>
+          </div>
+
+          <div class="shell footer-bottom">
+            <p>© <span id="year">2026</span> The Minute Corporation.</p>
+            <button type="button" class="back-top">
+              Back to top <span aria-hidden="true">↑</span>
+            </button>
+          </div>
+        </footer>
+      </div>
+    </div>
+  </body>
+</html>

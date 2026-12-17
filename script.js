@@ -1,374 +1,523 @@
-/* THE MINUTE CORPORATION — V2 portable website behavior.
-   Configure an approved HTTPS form endpoint below when available.
-   Never place secret API keys or credentials in client-side JavaScript.
-   Approved receiver must implement server-side validation, sanitization,
-   consent handling, CORS, rate limiting, and anti-spam protections. */
+/**
+ * ============================================================================
+ * THE MINUTE CORPORATION — MULTI-PAGE WEBSITE INTERACTIONS
+ * ============================================================================
+ * Modular, dependency-free vanilla JavaScript shared across all pages.
+ *
+ * Security note:
+ * Configure `CONFIG.enquiryEndpoint` with an approved, CORS-enabled public
+ * HTTPS endpoint when ready for live form submissions. Never place secret API
+ * keys or credentials in client-side JavaScript.
+ */
+
 (() => {
   'use strict';
 
   const CONFIG = Object.freeze({
-    enquiryEndpoint: '', // e.g. an approved, CORS-enabled public HTTPS endpoint.
-    corporateEmail: ''  // optional approved general corporate address.
-  });
-  const q = (selector, scope = document) => scope.querySelector(selector);
-  const qa = (selector, scope = document) => [...scope.querySelectorAll(selector)];
-  const views = qa('.view');
-  const routeMap = new Map(views.map(view => [view.dataset.view, view]));
-  const header = q('.site-header');
-  const nav = q('.primary-nav');
-  const menuButton = q('.menu-toggle');
-  const desktopQuery = matchMedia('(min-width: 1031px)');
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  let activeView = null;
-  let activePath = '';
-  let menuOpen = false;
-  let revealObserver = null;
-  let initial = true;
-  const hoverTimers = new Map();
-  const dropdownGroups = qa('.nav-group');
-
-  // Header state and disclosure navigation.
-  function dropdown(group, open) {
-    const trigger = q('.dropdown-toggle', group);
-    const panel = q('.dropdown', group);
-    if (!trigger || !panel) return;
-    trigger.setAttribute('aria-expanded', String(open));
-    panel.hidden = !open;
-    group.classList.toggle('open', open);
-  }
-  function closeDropdowns(except = null) {
-    dropdownGroups.forEach(group => {
-      if (group !== except) {
-        clearTimeout(hoverTimers.get(group));
-        dropdown(group, false);
-      }
-    });
-  }
-  function openDropdown(group) {
-    closeDropdowns(group);
-    dropdown(group, true);
-  }
-  dropdownGroups.forEach(group => {
-    const trigger = q('.dropdown-toggle', group);
-    trigger.addEventListener('click', () => {
-      clearTimeout(hoverTimers.get(group));
-      const expanded = trigger.getAttribute('aria-expanded') === 'true';
-      if (expanded) dropdown(group, false);
-      else openDropdown(group);
-    });
-    group.addEventListener('pointerenter', ev => {
-      if (!desktopQuery.matches || ev.pointerType !== 'mouse') return;
-      clearTimeout(hoverTimers.get(group));
-      hoverTimers.set(group, setTimeout(() => openDropdown(group), 120));
-    });
-    group.addEventListener('pointerleave', ev => {
-      if (!desktopQuery.matches || ev.pointerType !== 'mouse') return;
-      clearTimeout(hoverTimers.get(group));
-      hoverTimers.set(group, setTimeout(() => {
-        if (!group.contains(document.activeElement)) dropdown(group, false);
-      }, 180));
-    });
-    group.addEventListener('focusout', ev => {
-      if (desktopQuery.matches && ev.relatedTarget && !group.contains(ev.relatedTarget) && !group.matches(':hover')) {
-        dropdown(group, false);
-      }
-    });
-    group.addEventListener('keydown', ev => {
-      if (ev.key === 'Escape' && trigger.getAttribute('aria-expanded') === 'true') {
-        ev.preventDefault();
-        ev.stopPropagation();
-        dropdown(group, false);
-        trigger.focus();
-      }
-      if (ev.key === 'ArrowDown' && ev.target === trigger) {
-        ev.preventDefault();
-        openDropdown(group);
-        q('.dropdown a', group)?.focus();
-      }
-    });
+    enquiryEndpoint: '', // e.g. 'https://api.the-minute.com/enquiries'
+    corporateEmail: ''   // Optional approved general corporate address
   });
 
-  function setMenu(open, returnFocus = false) {
-    menuOpen = open && !desktopQuery.matches;
-    nav.classList.toggle('open', menuOpen);
-    document.body.classList.toggle('menu-open', menuOpen);
-    // The drawer is the sole interaction surface on narrow displays.
-    q('#main').inert = menuOpen;
-    q('.site-footer').inert = menuOpen;
-    menuButton.setAttribute('aria-expanded', String(menuOpen));
-    menuButton.setAttribute('aria-label', menuOpen ? 'Close navigation' : 'Open navigation');
-    if (menuOpen) {
-      q('.nav-link', nav)?.focus();
-    } else {
-      closeDropdowns();
-      if (returnFocus && !desktopQuery.matches) menuButton.focus();
-    }
-  }
-  menuButton.addEventListener('click', () => setMenu(!menuOpen, menuOpen));
-  desktopQuery.addEventListener('change', () => setMenu(false));
-  document.addEventListener('pointerdown', ev => {
-    if (!header.contains(ev.target)) closeDropdowns();
-  });
-  document.addEventListener('keydown', ev => {
-    if (ev.key === 'Escape') {
-      if (menuOpen) { setMenu(false, true); ev.preventDefault(); }
-      else {
-        const expanded = dropdownGroups.find(group => group.classList.contains('open'));
-        if (expanded) {
-          const toggle = q('.dropdown-toggle', expanded);
-          closeDropdowns();
-          toggle.focus();
-        }
-      }
-    }
-    if (ev.key === 'Tab' && menuOpen) {
-      const focusable = [menuButton, ...qa('a[href], button:not([disabled])', nav)]
-        .filter(el => el.getClientRects().length && !el.closest('[hidden]'));
-      const first = focusable[0], last = focusable.at(-1);
-      if (ev.shiftKey && document.activeElement === first) { ev.preventDefault(); last.focus(); }
-      else if (!ev.shiftKey && document.activeElement === last) { ev.preventDefault(); first.focus(); }
-      else if (!focusable.includes(document.activeElement)) { ev.preventDefault(); first.focus(); }
-    }
-  });
+  const qs = (selector, scope = document) => scope.querySelector(selector);
+  const qsa = (selector, scope = document) => [...scope.querySelectorAll(selector)];
 
-  // Route every page experience within the same portable HTML file.
-  function getRoute(hash = location.hash) {
-    if (!hash || hash === '#') return { path: '/', params: new URLSearchParams() };
-    if (!hash.startsWith('#/')) return { path: '/', params: new URLSearchParams() };
-    const raw = hash.slice(1);
-    const pos = raw.indexOf('?');
-    let path = pos === -1 ? raw : raw.slice(0, pos);
-    if (path !== '/') path = path.replace(/\/+$/, '');
-    return { path, params: new URLSearchParams(pos === -1 ? '' : raw.slice(pos + 1)) };
-  }
+  const desktopQuery = window.matchMedia('(min-width: 1031px)');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  function initReveal(view) {
-    revealObserver?.disconnect();
-    const all = qa('.reveal', view);
-    if (reducedMotion.matches || !('IntersectionObserver' in window)) {
-      all.forEach(el => el.classList.add('is-visible'));
-      document.body.classList.remove('motion-ready');
-      return;
-    }
-    document.body.classList.add('motion-ready');
-    revealObserver = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.06, rootMargin: '0px 0px 35px 0px' });
-    all.forEach(el => {
-      const r = el.getBoundingClientRect();
-      if (r.top < innerHeight && r.bottom > 0) el.classList.add('is-visible');
-      else if (!el.classList.contains('is-visible')) revealObserver.observe(el);
-    });
-  }
+  /* --------------------------------------------------------------------------
+   * 1. Sticky Header Scroll State
+   * -------------------------------------------------------------------------- */
+  function initHeaderScroll() {
+    const header = qs('.site-header');
+    if (!header) return;
 
-  function route() {
-    const { path, params } = getRoute();
-    const next = routeMap.get(path) || routeMap.get('/404');
-    const changed = activeView !== next;
-    views.forEach(view => { view.hidden = view !== next; });
-    activeView = next;
-    activePath = path;
-    document.title = path === '/' ? 'The Minute Corporation — Making every minute matter' : next.dataset.title + ' | The Minute Corporation';
-    const crumb = q('[data-crumb]', next);
-    if (crumb) crumb.textContent = next.dataset.title;
-    qa('a[href^="#/"]', header).forEach(link => {
-      const target = getRoute(link.getAttribute('href')).path;
-      const exact = target === path;
-      const parent = target !== '/' && path.startsWith(target + '/');
-      link.classList.toggle('active', exact || parent);
-      if (exact) link.setAttribute('aria-current', 'page');
-      else link.removeAttribute('aria-current');
-    });
-    setMenu(false);
-    if (path === '/contact-us') {
-      const interest = params.get('interest');
-      const select = q('#interest');
-      if (interest && qa('option', select).some(opt => opt.value === interest)) select.value = interest;
-      else if (changed) select.value = '';
-    }
+    let ticking = false;
 
-    // Hash-based section navigation preserves the current view and is portable.
-    const sectionID = params.get('section');
-    const target = sectionID && qa('[id]', next).find(el => el.id === sectionID);
-    if (target) {
-      requestAnimationFrame(() => {
-        target.setAttribute('tabindex', '-1');
-        target.focus({ preventScroll: true });
-        target.scrollIntoView({ behavior: reducedMotion.matches ? 'instant' : 'smooth', block: 'start' });
-      });
-    } else if (changed || !initial) {
-      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-    }
-    if (changed && !initial && !target) q('h1', next)?.focus({ preventScroll: true });
-    requestAnimationFrame(() => initReveal(next));
-    initial = false;
-  }
-  window.addEventListener('hashchange', route);
-  reducedMotion.addEventListener('change', () => initReveal(activeView));
-  document.addEventListener('click', ev => {
-    const a = ev.target.closest('a');
-    if (!a) return;
-    const href = a.getAttribute('href');
-    if (href === '#main') {
-      ev.preventDefault();
-      q('#main').focus({ preventScroll: true });
-      activeView?.scrollIntoView({ behavior: 'instant', block: 'start' });
-      return;
-    }
-    if (href?.startsWith('#/') && !ev.ctrlKey && !ev.metaKey && !ev.shiftKey && !ev.altKey) {
-      if (href === location.hash) {
-        ev.preventDefault();
-        route();
-        if (!getRoute(href).params.has('section')) q('h1', activeView)?.focus({ preventScroll: true });
-      }
-      setMenu(false);
-    }
-  });
-  qa('.back-top').forEach(button => button.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reducedMotion.matches ? 'instant' : 'smooth' })));
-
-  // Accessible ecosystem tabs (automatic activation with the arrow keys).
-  qa('[role="tablist"]').forEach(tablist => {
-    const tabs = qa('[role="tab"]', tablist);
-    function selectTab(tab, focus = false) {
-      tabs.forEach(other => {
-        const selected = tab === other;
-        other.setAttribute('aria-selected', String(selected));
-        other.tabIndex = selected ? 0 : -1;
-        const panel = document.getElementById(other.getAttribute('aria-controls'));
-        if (panel) panel.hidden = !selected;
-      });
-      if (focus) tab.focus();
-    }
-    tabs.forEach((tab, index) => {
-      tab.addEventListener('click', () => selectTab(tab));
-      tab.addEventListener('keydown', event => {
-        let next = index;
-        if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
-        else if (event.key === 'ArrowLeft') next = (index + tabs.length - 1) % tabs.length;
-        else if (event.key === 'Home') next = 0;
-        else if (event.key === 'End') next = tabs.length - 1;
-        else return;
-        event.preventDefault();
-        selectTab(tabs[next], true);
-      });
-    });
-  });
-
-  // Business explorer: the links remain normal navigable destinations.
-  // The supplementary photograph follows mouse hover or keyboard focus.
-  qa('.business-explorer').forEach(explorer => {
-    const links = qa('.business-service[data-preview]', explorer);
-    const images = qa('.business-preview-img', explorer);
-    const preview = link => {
-      const index = Number(link.dataset.preview);
-      images.forEach((img, i) => { img.hidden = i !== index; });
-      links.forEach(item => item.classList.toggle('active', item === link));
+    const updateHeader = () => {
+      header.classList.toggle('scrolled', window.scrollY > 12);
+      ticking = false;
     };
-    links.forEach(link => {
-      link.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') preview(link); });
-      link.addEventListener('focus', () => preview(link));
-    });
-    if (links[0]) preview(links[0]);
-  });
 
-  // Optional approved contact endpoint; never falsely report a send.
-  const form = q('#contact-form');
-  const status = q('.form-status', form);
-  const submit = q('button[type="submit"]', form);
-  if (CONFIG.enquiryEndpoint) status.textContent = 'Your enquiry will be sent to the approved corporate contact service.';
-  else if (CONFIG.corporateEmail) status.textContent = 'Online submission is not configured. Use the approved corporate email to contact us.';
-  const fields = qa('.field input, .field select, .field textarea', form);
-  function setStatus(message, state = '') {
-    status.textContent = message;
-    status.className = 'form-status' + (state ? ' ' + state : '');
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!ticking) {
+          ticking = true;
+          window.requestAnimationFrame(updateHeader);
+        }
+      },
+      { passive: true }
+    );
+
+    updateHeader();
   }
-  function showError(field, message) {
-    const err = document.getElementById(field.id + '-error');
-    if (err) {
-      err.textContent = message;
-      if (message) field.setAttribute('aria-describedby', err.id);
-      else field.removeAttribute('aria-describedby');
+
+  /* --------------------------------------------------------------------------
+   * 2. Desktop & Keyboard Dropdown Menus + Mobile Navigation Drawer
+   * -------------------------------------------------------------------------- */
+  function initNavigation() {
+    const header = qs('.site-header');
+    const nav = qs('.primary-nav');
+    const menuButton = qs('.menu-toggle');
+    const main = qs('#main');
+    const footer = qs('.site-footer');
+    const dropdownGroups = qsa('.nav-group');
+
+    if (!header || !nav || !menuButton) return;
+
+    const hoverTimers = new Map();
+    let menuOpen = false;
+
+    function setDropdown(group, open) {
+      const trigger = qs('.dropdown-toggle', group);
+      const panel = qs('.dropdown', group);
+      if (!trigger || !panel) return;
+
+      trigger.setAttribute('aria-expanded', String(open));
+      panel.hidden = !open;
+      group.classList.toggle('open', open);
     }
-    if (message) field.setAttribute('aria-invalid', 'true');
-    else field.removeAttribute('aria-invalid');
-  }
-  function validate(field) {
-    let message = '';
-    if (field.required && (field.type === 'checkbox' ? !field.checked : !field.value.trim())) {
-      message = field.type === 'checkbox' ? 'Please confirm your consent.' : field.tagName === 'SELECT' ? 'Please choose an enquiry type.' : 'This field is required.';
-    } else if (field.type === 'email' && field.value && !field.validity.valid) {
-      message = 'Enter a valid email address.';
-    } else if (field.type === 'tel' && field.value && !/^[+\d() .-]{7,24}$/.test(field.value.trim())) {
-      message = 'Enter a valid phone number or leave it blank.';
-    }
-    showError(field, message);
-    return !message;
-  }
-  fields.forEach(field => {
-    field.addEventListener('blur', () => { if (field.value || field.getAttribute('aria-invalid')) validate(field); });
-    field.addEventListener('input', () => { if (field.getAttribute('aria-invalid') === 'true') validate(field); });
-    field.addEventListener('change', () => { if (field.getAttribute('aria-invalid') === 'true') validate(field); });
-  });
-  form.addEventListener('submit', async ev => {
-    ev.preventDefault();
-    const invalid = fields.filter(field => !validate(field));
-    if (invalid.length) {
-      setStatus('Please check the highlighted fields.', 'error');
-      invalid[0].focus();
-      return;
-    }
-    if (q('#company-website', form).value) {
-      setStatus('This submission could not be processed.', 'error');
-      return;
-    }
-    if (!CONFIG.enquiryEndpoint) {
-      setStatus('Your details passed validation, but were not sent. Corporate enquiry delivery has not been configured. Please use the official retail contact details for consumer support.', 'error');
-      return;
-    }
-    let endpoint;
-    try { endpoint = new URL(CONFIG.enquiryEndpoint); if (endpoint.protocol !== 'https:') throw Error(); }
-    catch { setStatus('The approved enquiry endpoint is unavailable. Your details were not sent.', 'error'); return; }
-    submit.disabled = true;
-    form.setAttribute('aria-busy', 'true');
-    setStatus('Sending your enquiry…');
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 12000);
-    try {
-      const payload = Object.fromEntries(new FormData(form));
-      const response = await fetch(endpoint.href, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-        signal: controller.signal,
-        credentials: 'omit'
+
+    function closeDropdowns(except = null) {
+      dropdownGroups.forEach((group) => {
+        if (group !== except) {
+          clearTimeout(hoverTimers.get(group));
+          setDropdown(group, false);
+        }
       });
-      if (!response.ok) throw Error('Server rejected enquiry');
-      const result = await response.json();
-      if (result.success !== true) throw Error('Unconfirmed response');
-      form.reset();
-      fields.forEach(field => showError(field, ''));
-      setStatus('Your enquiry was received. Thank you for getting in touch.', 'success');
-    } catch {
-      setStatus('We could not confirm delivery. Your enquiry may not have been sent. Please try again later.', 'error');
-    } finally {
-      clearTimeout(timeout);
-      form.removeAttribute('aria-busy');
-      submit.disabled = false;
     }
-  });
 
-  // Lightweight, non-blocking header scroll state.
-  let ticking = false;
-  const updateHeader = () => { header.classList.toggle('scrolled', scrollY > 12); ticking = false; };
-  window.addEventListener('scroll', () => {
-    if (!ticking) { ticking = true; requestAnimationFrame(updateHeader); }
-  }, { passive: true });
-  q('#year').textContent = new Date().getFullYear();
-  updateHeader();
-  route();
+    function openDropdown(group) {
+      closeDropdowns(group);
+      setDropdown(group, true);
+    }
+
+    dropdownGroups.forEach((group) => {
+      const trigger = qs('.dropdown-toggle', group);
+      if (!trigger) return;
+
+      trigger.addEventListener('click', () => {
+        clearTimeout(hoverTimers.get(group));
+        const isExpanded = trigger.getAttribute('aria-expanded') === 'true';
+        if (isExpanded) {
+          setDropdown(group, false);
+        } else {
+          openDropdown(group);
+        }
+      });
+
+      group.addEventListener('pointerenter', (event) => {
+        if (!desktopQuery.matches || event.pointerType !== 'mouse') return;
+        clearTimeout(hoverTimers.get(group));
+        hoverTimers.set(group, setTimeout(() => openDropdown(group), 110));
+      });
+
+      group.addEventListener('pointerleave', (event) => {
+        if (!desktopQuery.matches || event.pointerType !== 'mouse') return;
+        clearTimeout(hoverTimers.get(group));
+        hoverTimers.set(
+          group,
+          setTimeout(() => {
+            if (!group.contains(document.activeElement)) {
+              setDropdown(group, false);
+            }
+          }, 160)
+        );
+      });
+
+      group.addEventListener('focusout', (event) => {
+        if (
+          desktopQuery.matches &&
+          event.relatedTarget &&
+          !group.contains(event.relatedTarget) &&
+          !group.matches(':hover')
+        ) {
+          setDropdown(group, false);
+        }
+      });
+
+      group.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && trigger.getAttribute('aria-expanded') === 'true') {
+          event.preventDefault();
+          event.stopPropagation();
+          setDropdown(group, false);
+          trigger.focus();
+        }
+
+        if (event.key === 'ArrowDown' && event.target === trigger) {
+          event.preventDefault();
+          openDropdown(group);
+          qs('.dropdown a', group)?.focus();
+        }
+      });
+    });
+
+    function setMenu(open, returnFocus = false) {
+      menuOpen = open && !desktopQuery.matches;
+      nav.classList.toggle('open', menuOpen);
+      document.body.classList.toggle('menu-open', menuOpen);
+
+      if (main) main.inert = menuOpen;
+      if (footer) footer.inert = menuOpen;
+
+      menuButton.setAttribute('aria-expanded', String(menuOpen));
+      menuButton.setAttribute('aria-label', menuOpen ? 'Close navigation' : 'Open navigation');
+
+      if (menuOpen) {
+        qs('.nav-link', nav)?.focus();
+      } else {
+        closeDropdowns();
+        if (returnFocus && !desktopQuery.matches) {
+          menuButton.focus();
+        }
+      }
+    }
+
+    menuButton.addEventListener('click', () => setMenu(!menuOpen, menuOpen));
+    desktopQuery.addEventListener('change', () => setMenu(false));
+
+    // Close mobile menu when selecting any in-page anchor link
+    nav.addEventListener('click', (event) => {
+      if (event.target.closest('a[href]')) {
+        setMenu(false);
+      }
+    });
+
+    // Close open dropdowns when clicking outside the header
+    document.addEventListener('pointerdown', (event) => {
+      if (!header.contains(event.target)) {
+        closeDropdowns();
+      }
+    });
+
+    // Global Escape and mobile drawer focus trap
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        if (menuOpen) {
+          event.preventDefault();
+          setMenu(false, true);
+          return;
+        }
+
+        const expanded = dropdownGroups.find((group) => group.classList.contains('open'));
+        if (expanded) {
+          const toggle = qs('.dropdown-toggle', expanded);
+          closeDropdowns();
+          toggle?.focus();
+        }
+      }
+
+      if (event.key === 'Tab' && menuOpen) {
+        const focusable = [menuButton, ...qsa('a[href], button:not([disabled])', nav)].filter(
+          (el) => el.getClientRects().length && !el.closest('[hidden]')
+        );
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last?.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first?.focus();
+        } else if (!focusable.includes(document.activeElement)) {
+          event.preventDefault();
+          first?.focus();
+        }
+      }
+    });
+  }
+
+  /* --------------------------------------------------------------------------
+   * 3. Scroll Reveal Animations (Respects prefers-reduced-motion)
+   * -------------------------------------------------------------------------- */
+  function initRevealAnimations() {
+    const targets = qsa('.reveal');
+    if (!targets.length) return;
+
+    let observer = null;
+
+    const setup = () => {
+      observer?.disconnect();
+
+      if (reducedMotion.matches || !('IntersectionObserver' in window)) {
+        targets.forEach((el) => el.classList.add('is-visible'));
+        document.body.classList.remove('motion-ready');
+        return;
+      }
+
+      document.body.classList.add('motion-ready');
+      observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.06, rootMargin: '0px 0px 35px 0px' }
+      );
+
+      targets.forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight && rect.bottom > 0) {
+          el.classList.add('is-visible');
+        } else if (!el.classList.contains('is-visible')) {
+          observer.observe(el);
+        }
+      });
+    };
+
+    setup();
+    reducedMotion.addEventListener('change', setup);
+  }
+
+  /* --------------------------------------------------------------------------
+   * 4. Accessible Ecosystem Tabs (Home Page)
+   * -------------------------------------------------------------------------- */
+  function initEcosystemTabs() {
+    qsa('[role="tablist"]').forEach((tablist) => {
+      const tabs = qsa('[role="tab"]', tablist);
+      if (!tabs.length) return;
+
+      function selectTab(activeTab, moveFocus = false) {
+        tabs.forEach((tab) => {
+          const isSelected = tab === activeTab;
+          tab.setAttribute('aria-selected', String(isSelected));
+          tab.tabIndex = isSelected ? 0 : -1;
+
+          const panel = document.getElementById(tab.getAttribute('aria-controls'));
+          if (panel) panel.hidden = !isSelected;
+        });
+
+        if (moveFocus) activeTab.focus();
+      }
+
+      tabs.forEach((tab, index) => {
+        tab.addEventListener('click', () => selectTab(tab));
+
+        tab.addEventListener('keydown', (event) => {
+          let nextIndex = index;
+
+          if (event.key === 'ArrowRight') nextIndex = (index + 1) % tabs.length;
+          else if (event.key === 'ArrowLeft') nextIndex = (index + tabs.length - 1) % tabs.length;
+          else if (event.key === 'Home') nextIndex = 0;
+          else if (event.key === 'End') nextIndex = tabs.length - 1;
+          else return;
+
+          event.preventDefault();
+          selectTab(tabs[nextIndex], true);
+        });
+      });
+    });
+  }
+
+  /* --------------------------------------------------------------------------
+   * 5. Interactive Business Preview Explorer (Home Page)
+   * -------------------------------------------------------------------------- */
+  function initBusinessExplorer() {
+    qsa('.business-explorer').forEach((explorer) => {
+      const links = qsa('.business-service[data-preview]', explorer);
+      const images = qsa('.business-preview-img', explorer);
+      if (!links.length || !images.length) return;
+
+      const showPreview = (activeLink) => {
+        const index = Number(activeLink.dataset.preview);
+        images.forEach((img, i) => {
+          img.hidden = i !== index;
+        });
+        links.forEach((link) => {
+          link.classList.toggle('active', link === activeLink);
+        });
+      };
+
+      links.forEach((link) => {
+        link.addEventListener('pointerenter', (event) => {
+          if (event.pointerType === 'mouse') showPreview(link);
+        });
+        link.addEventListener('focus', () => showPreview(link));
+      });
+
+      showPreview(links[0]);
+    });
+  }
+
+  /* --------------------------------------------------------------------------
+   * 6. Contact Form Validation & Honest Submission Handling (Contact Page)
+   * -------------------------------------------------------------------------- */
+  function initContactForm() {
+    const form = qs('#contact-form');
+    if (!form) return;
+
+    const status = qs('.form-status', form);
+    const submitButton = qs('button[type="submit"]', form);
+    const fields = qsa('.field input, .field select, .field textarea', form);
+    const interestSelect = qs('#interest', form);
+
+    // Pre-select enquiry category if linked via ?interest=...
+    if (interestSelect) {
+      const params = new URLSearchParams(window.location.search);
+      const interest = params.get('interest');
+      if (interest && qsa('option', interestSelect).some((opt) => opt.value === interest)) {
+        interestSelect.value = interest;
+      }
+    }
+
+    if (status) {
+      if (CONFIG.enquiryEndpoint) {
+        status.textContent = 'Your enquiry will be sent to the approved corporate contact service.';
+      } else if (CONFIG.corporateEmail) {
+        status.textContent = 'Online submission is not configured. Use the approved corporate email to contact us.';
+      }
+    }
+
+    function setStatus(message, state = '') {
+      if (!status) return;
+      status.textContent = message;
+      status.className = 'form-status' + (state ? ` ${state}` : '');
+    }
+
+    function showError(field, message) {
+      const errorEl = document.getElementById(`${field.id}-error`);
+      if (errorEl) {
+        errorEl.textContent = message;
+        if (message) field.setAttribute('aria-describedby', errorEl.id);
+        else field.removeAttribute('aria-describedby');
+      }
+
+      if (message) field.setAttribute('aria-invalid', 'true');
+      else field.removeAttribute('aria-invalid');
+    }
+
+    function validateField(field) {
+      let message = '';
+
+      if (field.required && (field.type === 'checkbox' ? !field.checked : !field.value.trim())) {
+        if (field.type === 'checkbox') message = 'Please confirm your consent.';
+        else if (field.tagName === 'SELECT') message = 'Please choose an enquiry type.';
+        else message = 'This field is required.';
+      } else if (field.type === 'email' && field.value && !field.validity.valid) {
+        message = 'Enter a valid email address.';
+      } else if (field.type === 'tel' && field.value && !/^[+\d() .-]{7,24}$/.test(field.value.trim())) {
+        message = 'Enter a valid phone number or leave it blank.';
+      }
+
+      showError(field, message);
+      return !message;
+    }
+
+    fields.forEach((field) => {
+      field.addEventListener('blur', () => {
+        if (field.value || field.getAttribute('aria-invalid')) validateField(field);
+      });
+      field.addEventListener('input', () => {
+        if (field.getAttribute('aria-invalid') === 'true') validateField(field);
+      });
+      field.addEventListener('change', () => {
+        if (field.getAttribute('aria-invalid') === 'true') validateField(field);
+      });
+    });
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+
+      const invalidFields = fields.filter((field) => !validateField(field));
+      if (invalidFields.length) {
+        setStatus('Please check the highlighted fields.', 'error');
+        invalidFields[0].focus();
+        return;
+      }
+
+      // Honeypot check
+      const honeypot = qs('#company-website', form);
+      if (honeypot && honeypot.value) {
+        setStatus('This submission could not be processed.', 'error');
+        return;
+      }
+
+      // Never falsely confirm delivery when no backend endpoint is configured
+      if (!CONFIG.enquiryEndpoint) {
+        setStatus(
+          'Your details passed validation, but were not sent. Corporate enquiry delivery has not been configured. Please use the official retail contact details for consumer support.',
+          'error'
+        );
+        return;
+      }
+
+      let endpoint;
+      try {
+        endpoint = new URL(CONFIG.enquiryEndpoint);
+        if (endpoint.protocol !== 'https:') throw new Error('Insecure protocol');
+      } catch {
+        setStatus('The approved enquiry endpoint is unavailable. Your details were not sent.', 'error');
+        return;
+      }
+
+      if (submitButton) submitButton.disabled = true;
+      form.setAttribute('aria-busy', 'true');
+      setStatus('Sending your enquiry…');
+
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 12000);
+
+      try {
+        const payload = Object.fromEntries(new FormData(form));
+        const response = await fetch(endpoint.href, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+          signal: controller.signal,
+          credentials: 'omit'
+        });
+
+        if (!response.ok) throw new Error('Server rejected enquiry');
+        const result = await response.json();
+        if (result.success !== true) throw new Error('Unconfirmed response');
+
+        form.reset();
+        fields.forEach((field) => showError(field, ''));
+        setStatus('Your enquiry was received. Thank you for getting in touch.', 'success');
+      } catch {
+        setStatus(
+          'We could not confirm delivery. Your enquiry may not have been sent. Please try again later.',
+          'error'
+        );
+      } finally {
+        clearTimeout(timeoutId);
+        form.removeAttribute('aria-busy');
+        if (submitButton) submitButton.disabled = false;
+      }
+    });
+  }
+
+  /* --------------------------------------------------------------------------
+   * 7. Footer Utilities (Dynamic Year & Back to Top)
+   * -------------------------------------------------------------------------- */
+  function initFooter() {
+    const yearEl = qs('#year');
+    if (yearEl) {
+      yearEl.textContent = String(new Date().getFullYear());
+    }
+
+    qsa('.back-top').forEach((button) => {
+      button.addEventListener('click', () => {
+        window.scrollTo({
+          top: 0,
+          behavior: reducedMotion.matches ? 'instant' : 'smooth'
+        });
+      });
+    });
+  }
+
+  /* --------------------------------------------------------------------------
+   * Initialize All Modules
+   * -------------------------------------------------------------------------- */
+  initHeaderScroll();
+  initNavigation();
+  initRevealAnimations();
+  initEcosystemTabs();
+  initBusinessExplorer();
+  initContactForm();
+  initFooter();
 })();

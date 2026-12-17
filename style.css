@@ -123,6 +123,10 @@ button {
   display: none !important;
 }
 
+section[id] {
+  scroll-margin-top: calc(var(--header-h) + 20px);
+}
+
 .skip-link {
   position: fixed;
   top: -100px;
