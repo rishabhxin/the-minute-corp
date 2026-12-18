@@ -82,6 +82,7 @@ body {
   min-height: 100vh;
 }
 
+html.menu-open,
 body.menu-open {
   overflow: hidden;
 }
@@ -385,16 +386,41 @@ button:hover .arrow {
   position: sticky;
   top: 0;
   z-index: 900;
+  background-color: transparent;
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--t-fast);
+}
+
+/* Frosted glass backdrop isolated on ::before so position: fixed mobile nav
+   remains anchored to the viewport instead of being trapped in the header bar */
+.site-header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   background-color: rgba(248, 250, 249, 0.94);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid transparent;
-  transition: border-color var(--t-fast), background-color var(--t-fast);
+  pointer-events: none;
+  transition: background-color var(--t-fast);
 }
 
 .site-header.scrolled {
   border-bottom-color: var(--border-soft);
+}
+
+.site-header.scrolled::before {
   background-color: rgba(248, 250, 249, 0.98);
+}
+
+body.menu-open .site-header {
+  border-bottom-color: var(--border-soft);
+}
+
+body.menu-open .site-header::before {
+  background-color: var(--pure-white);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 
 .header-inner {
@@ -403,12 +429,15 @@ button:hover .arrow {
   align-items: center;
   justify-content: space-between;
   gap: 24px;
+  position: relative;
 }
 
 .logo {
   display: inline-flex;
   align-items: center;
   flex-shrink: 0;
+  position: relative;
+  z-index: 920;
 }
 
 .logo-image {
@@ -544,31 +573,41 @@ button:hover .arrow {
 
 .menu-toggle {
   display: none;
-  width: 42px;
-  height: 42px;
+  position: relative;
+  z-index: 920;
+  width: 44px;
+  height: 44px;
   border-radius: 12px;
   background: var(--ice-blue);
   align-items: center;
   justify-content: center;
   flex-direction: column;
   gap: 6px;
+  flex-shrink: 0;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--t-fast);
+}
+
+.menu-toggle:hover,
+.menu-toggle[aria-expanded="true"] {
+  background: var(--light-blue);
 }
 
 .menu-toggle span {
   display: block;
-  width: 19px;
-  height: 1.8px;
+  width: 20px;
+  height: 2px;
   border-radius: 2px;
   background: var(--deep-navy);
   transition: transform var(--t-fast);
 }
 
 .menu-toggle[aria-expanded="true"] span:first-child {
-  transform: translateY(3.8px) rotate(45deg);
+  transform: translateY(4px) rotate(45deg);
 }
 
 .menu-toggle[aria-expanded="true"] span:last-child {
-  transform: translateY(-3.8px) rotate(-45deg);
+  transform: translateY(-4px) rotate(-45deg);
 }
 
 /* ==========================================================================
@@ -1902,51 +1941,91 @@ body.motion-ready .reveal.is-visible {
 
   .primary-nav {
     position: fixed;
-    inset: 0;
-    z-index: 880;
+    top: var(--header-h);
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: calc(100vh - var(--header-h));
+    height: calc(100dvh - var(--header-h));
+    z-index: 910;
     background: var(--pure-white);
-    padding: calc(var(--header-h) + 26px) var(--gutter) 40px;
+    padding: 20px var(--gutter) 44px;
     overflow-y: auto;
-    transform: translateY(-100%);
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    transform: translateY(-12px);
     opacity: 0;
     visibility: hidden;
-    transition: transform var(--t-med), opacity var(--t-fast), visibility var(--t-fast);
+    pointer-events: none;
+    transition: transform var(--t-fast), opacity var(--t-fast), visibility var(--t-fast);
   }
 
   .primary-nav.open {
     transform: translateY(0);
     opacity: 1;
     visibility: visible;
+    pointer-events: auto;
   }
 
   .primary-nav > ul {
     flex-direction: column;
     align-items: stretch;
-    gap: 4px;
+    gap: 2px;
   }
 
   .primary-nav > ul > li {
     border-bottom: 1px solid var(--border-soft);
-    padding: 8px 0;
+    padding: 6px 0;
   }
 
   .nav-parent {
     justify-content: space-between;
+    align-items: center;
     width: 100%;
+    gap: 12px;
+  }
+
+  .nav-parent .nav-link {
+    flex: 1;
   }
 
   .nav-link {
-    font-size: 1.1rem;
-    padding: 10px 0;
+    font-size: 1.08rem;
+    padding: 12px 0;
+    width: 100%;
+  }
+
+  .dropdown-toggle {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background-color: var(--ice-blue);
+    flex-shrink: 0;
+  }
+
+  .dropdown-toggle[aria-expanded="true"] {
+    background-color: var(--light-blue);
+  }
+
+  .chevron {
+    width: 8px;
+    height: 8px;
   }
 
   .dropdown {
     position: static;
     width: 100%;
     box-shadow: none;
-    border: none;
+    border: 1px solid var(--border-soft);
+    border-radius: 16px;
     background: var(--canvas-white);
-    margin-top: 6px;
+    margin: 4px 0 10px;
+    padding: 6px;
+    animation: none;
+  }
+
+  .dropdown li a {
+    padding: 12px 14px;
   }
 
   .ref-card-grid {

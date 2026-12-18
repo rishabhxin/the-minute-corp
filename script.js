@@ -155,6 +155,7 @@
     function setMenu(open, returnFocus = false) {
       menuOpen = open && !desktopQuery.matches;
       nav.classList.toggle('open', menuOpen);
+      document.documentElement.classList.toggle('menu-open', menuOpen);
       document.body.classList.toggle('menu-open', menuOpen);
 
       if (main) main.inert = menuOpen;
@@ -164,19 +165,28 @@
       menuButton.setAttribute('aria-label', menuOpen ? 'Close navigation' : 'Open navigation');
 
       if (menuOpen) {
-        qs('.nav-link', nav)?.focus();
+        nav.scrollTop = 0;
+        window.requestAnimationFrame(() => {
+          qs('.nav-link', nav)?.focus({ preventScroll: true });
+        });
       } else {
         closeDropdowns();
         if (returnFocus && !desktopQuery.matches) {
-          menuButton.focus();
+          menuButton.focus({ preventScroll: true });
         }
       }
     }
 
-    menuButton.addEventListener('click', () => setMenu(!menuOpen, menuOpen));
-    desktopQuery.addEventListener('change', () => setMenu(false));
+    menuButton.addEventListener('click', (event) => {
+      event.stopPropagation();
+      setMenu(!menuOpen, menuOpen);
+    });
 
-    // Close mobile menu when selecting any in-page anchor link
+    desktopQuery.addEventListener('change', () => setMenu(false));
+    window.addEventListener('hashchange', () => setMenu(false));
+    window.addEventListener('pageshow', () => setMenu(false));
+
+    // Close mobile menu when selecting any navigation link
     nav.addEventListener('click', (event) => {
       if (event.target.closest('a[href]')) {
         setMenu(false);
