@@ -441,7 +441,7 @@ body.menu-open .site-header::before {
 }
 
 .logo-image {
-  height: 50px;
+  height: 35px;
   width: auto;
   object-fit: contain;
 }
@@ -1810,9 +1810,6 @@ body.menu-open .site-header::before {
   border-bottom: 1px solid var(--border-on-dark);
 }
 
-.footer-brand .logo-image {
-  filter: brightness(0) invert(1);
-}
 
 .footer-brand p {
   color: rgba(255, 255, 255, 0.74);
