@@ -15,7 +15,8 @@
 
   const CONFIG = Object.freeze({
     enquiryEndpoint: '', // e.g. 'https://api.the-minute.com/enquiries'
-    corporateEmail: ''   // Optional approved general corporate address
+    corporateEmail: '',  // Optional approved general corporate address
+    doctorsUrl: ''       // Optional external destination for The Minute for Doctors CTAs
   });
 
   const qs = (selector, scope = document) => scope.querySelector(selector);
@@ -521,6 +522,37 @@
   }
 
   /* --------------------------------------------------------------------------
+   * 8. Configurable Service Destinations (The Minute for Doctors)
+   * -------------------------------------------------------------------------- */
+  function initConfigurableLinks() {
+    const doctorsLinks = qsa('[data-doctors-link]');
+    if (!doctorsLinks.length) return;
+
+    const configuredUrl = (CONFIG.doctorsUrl || '').trim();
+    if (!configuredUrl) return;
+
+    let resolvedUrl;
+    try {
+      resolvedUrl = new URL(configuredUrl, window.location.href);
+    } catch {
+      return;
+    }
+
+    const isExternal = resolvedUrl.origin !== window.location.origin;
+
+    doctorsLinks.forEach((link) => {
+      link.setAttribute('href', configuredUrl);
+      if (isExternal) {
+        link.setAttribute('target', '_blank');
+        link.setAttribute('rel', 'noopener noreferrer');
+      } else {
+        link.removeAttribute('target');
+        link.removeAttribute('rel');
+      }
+    });
+  }
+
+  /* --------------------------------------------------------------------------
    * Initialize All Modules
    * -------------------------------------------------------------------------- */
   initHeaderScroll();
@@ -530,4 +562,5 @@
   initBusinessExplorer();
   initContactForm();
   initFooter();
+  initConfigurableLinks();
 })();
