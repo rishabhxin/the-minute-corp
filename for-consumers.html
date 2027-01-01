@@ -11,18 +11,11 @@
     <meta property="og:title" content="For Consumers | The Minute Corporation" />
     <meta property="og:description" content="Care that fits your life: medicines, wellness essentials, and at-home healthcare enquiries." />
 
-    <link rel="shortcut icon" href="/assets/tm_fav.png" type="image/x-icon">
+    <link rel="shortcut icon" href="assets/tm_fav.png" type="image/x-icon">
 
     <title>For Consumers | The Minute Corporation</title>
 
-    <!-- Typography -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-
+    <link rel="preload" as="font" type="font/woff2" href="assets/fonts/outfit.woff2" crossorigin />
     <!-- Styles & Scripts -->
     <link rel="stylesheet" href="style.css" />
     <script src="script.js" defer></script>
@@ -39,8 +32,9 @@
             <a class="logo" href="index.html" aria-label="The Minute Corporation home">
               <img
                 class="logo-image"
-                src="assets/logo/tmc-logo.png"
+                src="assets/logo/corporation.webp"
                 alt="The Minute Corporation"
+                width="640" height="121"
                 loading="eager"
                 decoding="async"
               />
@@ -60,7 +54,7 @@
             <nav id="primary-nav" class="primary-nav" aria-label="Main navigation">
               <ul>
                 <li>
-                  <a class="nav-link active" aria-current="page" href="index.html">Home</a>
+                  <a class="nav-link" href="index.html">Home</a>
                 </li>
                 <li>
                   <a class="nav-link" href="who-we-are.html">Who We Are</a>
@@ -68,7 +62,7 @@
 
                 <li class="nav-group">
                   <div class="nav-parent">
-                    <a class="nav-link" href="for-consumers.html">For Consumers</a>
+                    <a class="nav-link active" aria-current="page" href="for-consumers.html">For Consumers</a>
                     <button
                       class="dropdown-toggle"
                       type="button"
@@ -137,6 +131,16 @@
 
                 <li>
                   <a class="nav-link" href="foundation.html">Foundation</a>
+                </li>
+                <li class="nav-group nav-resources">
+                  <button class="nav-link dropdown-toggle resource-trigger" type="button"
+                          aria-expanded="false" aria-controls="resources-menu">
+                    Resources <span class="chevron" aria-hidden="true"></span>
+                  </button>
+                  <ul class="dropdown" id="resources-menu" hidden>
+                    <li><a href="updates.html"><span>Updates<small>Stories and insights from The Minute</small></span></a></li>
+                    <li><a href="press-releases.html"><span>Press Releases<small>Official company announcements</small></span></a></li>
+                  </ul>
                 </li>
                 <li>
                   <a class="nav-link nav-contact" href="contact-us.html">
@@ -287,13 +291,13 @@
         <footer class="site-footer">
           <div class="shell footer-grid">
             <div class="footer-brand">
-              <a class="logo" href="/index.html" aria-label="The Minute Corporation home">
+              <a class="logo" href="index.html" aria-label="The Minute Corporation home">
                 <img
                   class="logo-image"
-                  src="assets/logo/tmc-logo.png"
+                  src="assets/logo/corporation.webp"
                   alt="The Minute Corporation"
-                  width="180"
-                  height="48"
+                  width="640"
+                  height="121"
                   loading="lazy"
                   decoding="async"
                 />
@@ -333,10 +337,16 @@
               <a href="the-minute-ads.html">The Minute Ads</a>
               <a href="the-minute-for-doctors.html">The Minute for Doctors</a>
             </div>
+
+            <div class="footer-resources">
+              <h2>Resources</h2>
+              <a href="updates.html">Updates</a>
+              <a href="press-releases.html">Press Releases</a>
+            </div>
           </div>
 
           <div class="shell footer-bottom">
-            <p>© <span id="year">2026</span> The Minute Corporation.</p>
+            <p>© <span id="year">2027</span> The Minute Corporation.</p>
             <button type="button" class="back-top">
               Back to top <span aria-hidden="true">↑</span>
             </button>

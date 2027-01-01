@@ -67,6 +67,7 @@
     if (!header || !nav || !menuButton) return;
 
     const hoverTimers = new Map();
+    const pinned = new WeakSet();
     let menuOpen = false;
 
     function setDropdown(group, open) {
@@ -75,6 +76,7 @@
       if (!trigger || !panel) return;
 
       trigger.setAttribute('aria-expanded', String(open));
+      if (!open) pinned.delete(group);
       panel.hidden = !open;
       group.classList.toggle('open', open);
     }
@@ -100,17 +102,20 @@
       trigger.addEventListener('click', () => {
         clearTimeout(hoverTimers.get(group));
         const isExpanded = trigger.getAttribute('aria-expanded') === 'true';
-        if (isExpanded) {
+        if (isExpanded && pinned.has(group)) {
           setDropdown(group, false);
         } else {
           openDropdown(group);
+          pinned.add(group);
         }
       });
 
       group.addEventListener('pointerenter', (event) => {
         if (!desktopQuery.matches || event.pointerType !== 'mouse') return;
         clearTimeout(hoverTimers.get(group));
-        hoverTimers.set(group, setTimeout(() => openDropdown(group), 110));
+        if (!group.classList.contains('open')) {
+          hoverTimers.set(group, setTimeout(() => openDropdown(group), 100));
+        }
       });
 
       group.addEventListener('pointerleave', (event) => {
@@ -130,8 +135,7 @@
         if (
           desktopQuery.matches &&
           event.relatedTarget &&
-          !group.contains(event.relatedTarget) &&
-          !group.matches(':hover')
+          !group.contains(event.relatedTarget)
         ) {
           setDropdown(group, false);
         }
@@ -141,14 +145,20 @@
         if (event.key === 'Escape' && trigger.getAttribute('aria-expanded') === 'true') {
           event.preventDefault();
           event.stopPropagation();
+          clearTimeout(hoverTimers.get(group));
           setDropdown(group, false);
           trigger.focus();
         }
 
-        if (event.key === 'ArrowDown' && event.target === trigger) {
+        const links = qsa('.dropdown a', group);
+        if (['ArrowDown', 'ArrowUp'].includes(event.key) && (event.target === trigger || links.includes(event.target))) {
           event.preventDefault();
+          clearTimeout(hoverTimers.get(group));
           openDropdown(group);
-          qs('.dropdown a', group)?.focus();
+          pinned.add(group);
+          const delta = event.key === 'ArrowDown' ? 1 : -1;
+          const start = event.target === trigger && delta < 0 ? 0 : links.indexOf(event.target);
+          links[(start + delta + links.length) % links.length]?.focus();
         }
       });
     });
@@ -196,14 +206,13 @@
 
     // Close open dropdowns when clicking outside the header
     document.addEventListener('pointerdown', (event) => {
-      if (!header.contains(event.target)) {
-        closeDropdowns();
-      }
+      closeDropdowns(event.target.closest('.nav-group'));
     });
 
     // Global Escape and mobile drawer focus trap
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape') {
+        hoverTimers.forEach(id => clearTimeout(id));
         if (menuOpen) {
           event.preventDefault();
           setMenu(false, true);
