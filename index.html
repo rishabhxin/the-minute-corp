@@ -134,12 +134,20 @@
                 <li>
                   <a class="nav-link" href="foundation.html">Foundation</a>
                 </li>
-                <li class="nav-group nav-resources">
-                  <button class="nav-link dropdown-toggle resource-trigger" type="button"
-                          aria-expanded="false" aria-controls="resources-menu">
-                    Resources <span class="chevron" aria-hidden="true"></span>
-                  </button>
-                  <ul class="dropdown" id="resources-menu" hidden>
+                <li class="nav-group">
+                  <div class="nav-parent">
+                    <a class="nav-link" href="">Resources</a>
+                    <button
+                      class="dropdown-toggle"
+                      type="button"
+                      aria-label="Show business services"
+                      aria-controls="business-menu"
+                      aria-expanded="false"
+                    >
+                      <span class="chevron" aria-hidden="true"></span>
+                    </button>
+                  </div>
+                  <ul class="dropdown" id="business-menu" hidden>
                     <li><a href="updates.html"><span>Updates<small>Stories and insights from The Minute</small></span></a></li>
                     <li><a href="press-releases.html"><span>Press Releases<small>Official company announcements</small></span></a></li>
                   </ul>
